@@ -9,6 +9,7 @@ import type {
   ScopeFromPartialContext,
   ScopeFromPartialScope,
 } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("global", () => {
   it("after() (without delta)", async () => {
@@ -1826,5 +1827,30 @@ describe("global", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       typeof expectedResult
     >();
+  });
+
+  it("coalesce() with many arguments", () => {
+    const query = `coalesce(${repeat("a#", ",", 50)})` as const;
+
+    expect(parse(query)).toHaveProperty("args.length", 50);
+    expectType<Parse<typeof query>["args"]["length"]>().toStrictEqual<50>();
+  });
+
+  it("select() with many alternatives", () => {
+    const query = `select(${repeat("a#=>#", ",", 50)})` as const;
+
+    expect(parse(query)).toHaveProperty("alternatives.length", 50);
+    expectType<
+      Parse<typeof query>["alternatives"]["length"]
+    >().toStrictEqual<50>();
+  });
+
+  it("select() with many false alternatives", async () => {
+    const query = `select(${repeat("false=>#", ",", 50)},"fallback")` as const;
+
+    const result = await (await evaluate(parse(query))).get();
+
+    expect(result).toBe("fallback");
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<"fallback">();
   });
 });

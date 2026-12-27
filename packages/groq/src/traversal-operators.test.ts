@@ -8,6 +8,7 @@ import type {
   ScopeFromPartialContext,
   ScopeFromPartialScope,
 } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("traversal operators", () => {
   it("foo.bar", async () => {
@@ -1685,5 +1686,57 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("many attribute accesses", () => {
+    const query = repeat("a#", ".", 25);
+
+    expect(parse(query)).toHaveProperty("name", "a24");
+    expectType<Parse<typeof query>["name"]>().toStrictEqual<"a24">();
+  });
+
+  it("many dereferences", () => {
+    const query = `a${repeat("->", "", 20)}` as const;
+
+    expect(parse(query)).toHaveProperty("type", "Deref");
+    expectType<Parse<typeof query>["type"]>().toStrictEqual<"Deref">();
+  });
+
+  it("many filters", () => {
+    const query = `*${repeat("[a==#]", "", 12)}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.right.value", 11);
+    expectType<
+      Parse<typeof query>["expr"]["right"]["value"]
+    >().toStrictEqual<11>();
+  });
+
+  it("many projections", () => {
+    const query = `*${repeat("{a#}", "", 50)}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 1);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<1>();
+  });
+
+  it("filter over many documents", async () => {
+    const query = "count(*[a==1])";
+    const dataset = Array.from({ length: 60 }, () => ({ a: 1 as const }));
+
+    type Documents<TDocuments extends { a: 1 }[] = []> =
+      TDocuments["length"] extends 60
+        ? TDocuments
+        : Documents<[...TDocuments, { a: 1 }]>;
+
+    const result = await (await evaluate(parse(query), { dataset })).get();
+
+    expect(result).toBe(60);
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: Documents }>
+      >
+    >().toStrictEqual<60>();
   });
 });

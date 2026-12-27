@@ -5,6 +5,7 @@ import type { WritableDeep } from "type-fest";
 
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialScope } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("base case", () => {
   it('""', async () => {
@@ -1001,5 +1002,55 @@ describe("data types", () => {
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("array with many elements", () => {
+    const query = `[${repeat("a#", ",", 50)}]` as const;
+
+    expect(parse(query)).toHaveProperty("elements.length", 50);
+    expectType<Parse<typeof query>["elements"]["length"]>().toStrictEqual<50>();
+  });
+
+  it("object with many attribute accesses", () => {
+    const query = `*{${repeat('"f#":o.a#', ",", 50)}}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 50);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<50>();
+  });
+
+  it("object with many dereferences", () => {
+    const query = `*{${repeat('"f#":o.a#->name', ",", 25)}}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 25);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<25>();
+  });
+
+  it("object with many projections", () => {
+    const query = `*{${repeat('"f#":a#{b}', ",", 50)}}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 50);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<50>();
+  });
+
+  it("object with many operators", () => {
+    const query = `*{${repeat('"f#":a==b#', ",", 50)}}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 50);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<50>();
+  });
+
+  it("string with many escaped quotes", () => {
+    const query = `"${repeat('\\"', "", 50)}"` as const;
+
+    expect(parse(query)).toHaveProperty("type", "Value");
+    expectType<Parse<typeof query>["type"]>().toStrictEqual<"Value">();
   });
 });
