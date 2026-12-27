@@ -1,4 +1,5 @@
 import type {
+  PortableTextBlock as PortableTextBlockNative,
   PortableTextMarkDefinition,
   PortableTextSpan as PortableTextSpanNative,
 } from "@portabletext/types";
@@ -7,9 +8,7 @@ import type { SetRequired } from "type-fest";
 export type BlockMarkDecoratorDefault =
   | "code"
   | "em"
-  // TODO https://github.com/sanity-io/sanity/issues/5344
   | "strike-through"
-  | "strike"
   | "strong"
   | "underline";
 
@@ -31,7 +30,7 @@ const decorator: unique symbol = Symbol("decorator");
 export { decorator };
 
 export type PortableTextSpan<
-  TBlockMarkDecorator extends string = BlockMarkDecoratorDefault
+  TBlockMarkDecorator extends string = BlockMarkDecoratorDefault,
 > = SetRequired<
   Omit<PortableTextSpanNative, "_key"> & { [decorator]: TBlockMarkDecorator },
   "marks"
@@ -49,28 +48,18 @@ export type BlockStyleDefault =
 
 export type BlockListItemDefault = "bullet" | "number";
 
-export type PortableTextBlock<
+export interface PortableTextBlock<
   TBlockMarkDecorator extends string = BlockMarkDecoratorDefault,
   TMarkDef extends PortableTextMarkDefinition = PortableTextMarkDefinition,
   TChild extends { _type: string } = PortableTextSpan<TBlockMarkDecorator>,
   TBlockStyle extends string = BlockStyleDefault,
-  TBlockListItem extends string = BlockListItemDefault
-> =
-  // TODO PortableTextBlock is too complex for some reason https://github.com/saiichihashimoto/sanity-typed/issues/415
-  // Omit<
-  //   SetRequired<
-  //     PortableTextBlockNative<TMarkDef, TChild, TBlockStyle, TBlockListItem>,
-  //     "markDefs" | "style"
-  //   >,
-  //   "_key"
-  // > & {
-  //   _type: "block";
-  // };
-  {
-    _type: "block";
-    children: TChild[];
-    level?: number;
-    listItem?: TBlockListItem;
-    markDefs: TMarkDef[];
-    style: TBlockStyle;
-  };
+  TBlockListItem extends string = BlockListItemDefault,
+> extends Omit<
+  SetRequired<
+    PortableTextBlockNative<TMarkDef, TChild, TBlockStyle, TBlockListItem>,
+    "markDefs" | "style"
+  >,
+  "_key"
+> {
+  _type: "block";
+}

@@ -16,6 +16,8 @@
 - [Install](#install)
 - [Usage](#usage)
 - [Breaking Changes](#breaking-changes)
+  - [3 to 4](#3-to-4)
+    - [Node Requirement to ^22.14.0](#node-requirement-to-22140)
   - [2 to 3](#2-to-3)
     - [Typescript version from 5.7.2 <= x <= 5.7.3](#typescript-version-from-572--x--573)
   - [1 to 2](#1-to-2)
@@ -104,18 +106,16 @@ export const post = defineType({
 ```
 ```with-portabletext-to-html.tsx```:
 ```typescript
+// import { toHTML } from "@portabletext/to-html";
 import type { InferGetStaticPropsType } from "next";
 import { Fragment } from "react";
 
-// import { toHTML } from "@portabletext/to-html";
 import { toHTML } from "@portabletext-typed/to-html";
 
 import { client } from "../sanity/client";
 
 export const getStaticProps = async () => ({
-  props: {
-    posts: await client.fetch('*[_type=="post"]'),
-  },
+  props: { posts: await client.fetch('*[_type=="post"]') },
 });
 
 const Index = ({ posts }: InferGetStaticPropsType<typeof getStaticProps>) => (
@@ -209,6 +209,12 @@ export default Index;
 ```
 
 ## Breaking Changes
+
+### 3 to 4
+
+#### Node Requirement to ^22.14.0
+
+The required Node version is now ^22.14.0. Older versions are no longer supported and newer versions will be added as we validate them.
 
 ### 2 to 3
 

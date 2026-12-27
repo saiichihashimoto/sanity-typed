@@ -21,15 +21,28 @@
   ],
   "homepage": "https://github.com/saiichihashimoto/sanity-typed/tree/main/packages/next-sanity",
   "bugs": "https://github.com/saiichihashimoto/sanity-typed/issues",
-  "repository": "github:saiichihashimoto/sanity-typed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saiichihashimoto/sanity-typed.git"
+  },
   "funding": {
     "type": "individual",
     "url": "https://github.com/sponsors/saiichihashimoto"
   },
   "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
   "main": "dist/index.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "npm run build -- --no-clean",
@@ -47,12 +60,12 @@
     "@sanity-typed/tsconfig": "0.0.0-development",
     "groq-builder": "0.9.1",
     "jest": "29.7.0",
-    "next-sanity": "9.8.60",
+    "next-sanity": "9.12.0",
     "ts-jest": "29.2.5",
     "type-fest": "4.30.2"
   },
   "peerDependencies": {
-    "next-sanity": "^7.0.4",
+    "next-sanity": "^7.0.4 || ^9.11.1",
     "typescript": "5.7.2 || 5.7.3"
   },
   "optionalDependencies": {

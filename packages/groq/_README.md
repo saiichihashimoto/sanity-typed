@@ -92,14 +92,8 @@ type Foo = ExecuteQuery<
       client: ClientConfig;
       dataset: ({ _type: "bar" } | { _type: "foo" })[];
       delta:
-        | {
-            after: { _type: "bar" } | null;
-            before: { _type: "bar" } | null;
-          }
-        | {
-            after: { _type: "foo" } | null;
-            before: { _type: "foo" } | null;
-          };
+        | { after: { _type: "bar" } | null; before: { _type: "bar" } | null }
+        | { after: { _type: "foo" } | null; before: { _type: "foo" } | null };
       identity: string;
       parameters: { [param: string]: any };
     };
@@ -118,6 +112,12 @@ Chances are, you don't need this package directly.
 @[:markdown](../../docs/considerations/type-instantiation-is-excessively-deep-and-possibly-infinite-query.md)
 
 ## Breaking Changes
+
+### 3 to 4
+
+#### Node Requirement to ^22.14.0
+
+The required Node version is now ^22.14.0. Older versions are no longer supported and newer versions will be added as we validate them.
 
 ### 2 to 3
 
