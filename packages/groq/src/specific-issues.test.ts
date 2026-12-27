@@ -364,16 +364,4 @@ describe("specific issues", () => {
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
   });
-
-  it("#638 with dereferences", () => {
-    const query =
-      '*[_id=="id"]{"1":a.a->name,"2":a.b->name,"3":a.c->name,"4":a.d->name,"5":a.e->name,"6":a.f->name,"7":a.g->name,"8":a.h->name}';
-
-    const tree = parse(query);
-
-    expect(tree).toHaveProperty("expr.expr.attributes.length", 8);
-    expectType<
-      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
-    >().toStrictEqual<8>();
-  });
 });

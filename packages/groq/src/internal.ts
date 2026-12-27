@@ -107,52 +107,101 @@ type PrefixWithSpace<TString extends string> =
 type SurroundWithSpace<TString extends string> =
   `__SURROUNDED_WITH_SPACES__${TString}___`;
 
-type AddPlaceholders<TString extends string> =
-  TString extends `${infer TLeft} in ${infer TRight}`
-    ? `${AddPlaceholders<TLeft>}${SurroundWithSpace<"in">}${AddPlaceholders<TRight>}`
-    : TString extends `${infer TLeft} match ${infer TRight}`
-      ? `${AddPlaceholders<TLeft>}${SurroundWithSpace<"match">}${AddPlaceholders<TRight>}`
-      : TString extends `${infer TLeft} asc${infer TRight}`
-        ? `${AddPlaceholders<TLeft>}${PrefixWithSpace<"asc">}${AddPlaceholders<TRight>}`
-        : TString extends `${infer TLeft} desc${infer TRight}`
-          ? `${AddPlaceholders<TLeft>}${PrefixWithSpace<"desc">}${AddPlaceholders<TRight>}`
-          : TString extends `${infer TLeft}\\${infer TRight}`
-            ? `${AddPlaceholders<TLeft>}${TRight extends `${infer TRightHead}${infer TRightRest}`
-                ? `${TRightHead extends '"'
-                    ? EscapedDoubleQuote
-                    : TRightHead extends "'"
-                      ? EscapedSingleQuote
-                      : `\\${TRightHead}`}${AddPlaceholders<TRightRest>}`
-                : `\\${TRight}`}`
-            : TString;
+type ReplaceInString<
+  TString extends string,
+  TReplace extends string,
+  TReplaceWith extends string = "",
+  _Result extends string = "",
+> = TString extends `${infer TLeft}${TReplace}${infer TRight}`
+  ? ReplaceInString<
+      TRight,
+      TReplace,
+      TReplaceWith,
+      `${_Result}${TLeft}${TReplaceWith}`
+    >
+  : `${_Result}${TString}`;
 
-type RemovePlaceholders<TString extends string> =
-  TString extends `${infer TLeft}${SurroundWithSpace<infer TOp>}${infer TRight}`
-    ? `${RemovePlaceholders<TLeft>} ${TOp} ${RemovePlaceholders<TRight>}`
-    : TString extends `${infer TLeft}${PrefixWithSpace<
-          infer TOp
-        >}${infer TRight}`
-      ? `${RemovePlaceholders<TLeft>} ${TOp}${RemovePlaceholders<TRight>}`
-      : TString extends `${infer TLeft}${EscapedDoubleQuote}${infer TRight}`
-        ? `${RemovePlaceholders<TLeft>}\\"${RemovePlaceholders<TRight>}`
-        : TString extends `${infer TLeft}${EscapedSingleQuote}${infer TRight}`
-          ? `${RemovePlaceholders<TLeft>}\\'${RemovePlaceholders<TRight>}`
-          : TString;
+type EscapeQuotes<
+  TString extends string,
+  _Result extends string = "",
+> = TString extends `${infer TLeft}\\${infer TRight}`
+  ? TRight extends `${infer TRightHead}${infer TRightRest}`
+    ? EscapeQuotes<
+        TRightRest,
+        `${_Result}${TLeft}${TRightHead extends '"'
+          ? EscapedDoubleQuote
+          : TRightHead extends "'"
+            ? EscapedSingleQuote
+            : `\\${TRightHead}`}`
+      >
+    : `${_Result}${TString}`
+  : `${_Result}${TString}`;
 
-type RemoveWhitespace<TExpression extends string> =
-  TExpression extends `${infer TLeft}${'"'}${infer TQuoted}${'"'}${infer TRight}`
-    ? `${RemoveWhitespace<TLeft>}${'"'}${TQuoted}${'"'}${RemoveWhitespace<TRight>}`
-    : TExpression extends `${infer TLeft}${"'"}${infer TQuoted}${"'"}${infer TRight}`
-      ? `${RemoveWhitespace<TLeft>}${"'"}${TQuoted}${"'"}${RemoveWhitespace<TRight>}`
-      : TExpression extends `${infer TLeft}${"\n"}${infer TRight}`
-        ? `${RemoveWhitespace<TLeft>}${RemoveWhitespace<TRight>}`
-        : TExpression extends `${infer TLeft}${"\t"}${infer TRight}`
-          ? `${RemoveWhitespace<TLeft>}${RemoveWhitespace<TRight>}`
-          : TExpression extends `${infer TLeft}${"     "}${infer TRight}`
-            ? `${RemoveWhitespace<TLeft>}${RemoveWhitespace<TRight>}`
-            : TExpression extends `${infer TLeft}${" "}${infer TRight}`
-              ? `${RemoveWhitespace<TLeft>}${RemoveWhitespace<TRight>}`
-              : TExpression;
+type AddPlaceholders<TString extends string> = EscapeQuotes<
+  ReplaceInString<
+    ReplaceInString<
+      ReplaceInString<
+        ReplaceInString<TString, " in ", SurroundWithSpace<"in">>,
+        " match ",
+        SurroundWithSpace<"match">
+      >,
+      " asc",
+      PrefixWithSpace<"asc">
+    >,
+    " desc",
+    PrefixWithSpace<"desc">
+  >
+>;
+
+type RemovePlaceholders<TString extends string> = ReplaceInString<
+  ReplaceInString<
+    ReplaceInString<
+      ReplaceInString<
+        ReplaceInString<
+          ReplaceInString<TString, SurroundWithSpace<"in">, " in ">,
+          SurroundWithSpace<"match">,
+          " match "
+        >,
+        PrefixWithSpace<"asc">,
+        " asc"
+      >,
+      PrefixWithSpace<"desc">,
+      " desc"
+    >,
+    EscapedDoubleQuote,
+    '\\"'
+  >,
+  EscapedSingleQuote,
+  "\\'"
+>;
+
+type RemoveUnquotedWhitespace<TExpression extends string> = ReplaceInString<
+  ReplaceInString<
+    ReplaceInString<ReplaceInString<TExpression, "\n">, "\t">,
+    "     "
+  >,
+  " "
+>;
+
+type RemoveWhitespaceAroundSingleQuotes<
+  TExpression extends string,
+  _Result extends string = "",
+> = TExpression extends `${infer TLeft}'${infer TQuoted}'${infer TRight}`
+  ? RemoveWhitespaceAroundSingleQuotes<
+      TRight,
+      `${_Result}${RemoveUnquotedWhitespace<TLeft>}'${TQuoted}'`
+    >
+  : `${_Result}${RemoveUnquotedWhitespace<TExpression>}`;
+
+type RemoveWhitespace<
+  TExpression extends string,
+  _Result extends string = "",
+> = TExpression extends `${infer TLeft}"${infer TQuoted}"${infer TRight}`
+  ? RemoveWhitespace<
+      TRight,
+      `${_Result}${RemoveWhitespaceAroundSingleQuotes<TLeft>}"${TQuoted}"`
+    >
+  : `${_Result}${RemoveWhitespaceAroundSingleQuotes<TExpression>}`;
 
 export type CleanGROQ<TExpression extends string> = RemovePlaceholders<
   RemoveWhitespace<AddPlaceholders<TExpression>>
@@ -210,14 +259,6 @@ type SingleEscapeSequence =
  */
 type EscapeSequence = // TODO https://github.com/saiichihashimoto/sanity-typed/issues/331
   SingleEscapeSequence;
-
-type ReplaceInString<
-  TString extends string,
-  TReplace extends string,
-  TReplaceWith extends string = "",
-> = TString extends `${infer TLeft}${TReplace}${infer TRight}`
-  ? `${TLeft}${TReplaceWith}${ReplaceInString<TRight, TReplace, TReplaceWith>}`
-  : TString;
 
 type IfStringHas<
   TString extends string,
@@ -281,24 +322,24 @@ type ArrayElement<TArrayElement extends string> =
 type ArrayElements<
   TArrayElements extends string,
   _Prefix extends string = "",
-> = `${_Prefix}${TArrayElements}` extends ""
-  ? []
-  :
-      | (ArrayElement<`${_Prefix}${TArrayElements}`> extends never
-          ? never
-          : [ArrayElement<`${_Prefix}${TArrayElements}`>])
-      | (TArrayElements extends `${infer TArrayElement},${infer TRemainingElements}`
-          ?
-              | ArrayElements<TRemainingElements, `${_Prefix}${TArrayElement},`>
-              | (ArrayElement<`${_Prefix}${TArrayElement}`> extends never
-                  ? never
-                  : ArrayElements<TRemainingElements> extends never
-                    ? never
-                    : [
-                        ArrayElement<`${_Prefix}${TArrayElement}`>,
-                        ...ArrayElements<TRemainingElements>,
-                      ])
-          : never);
+  _Elements extends any[] = [],
+> = TArrayElements extends `${infer TArrayElement},${infer TRemainingElements}`
+  ? ArrayElement<`${_Prefix}${TArrayElement}`> extends never
+    ? ArrayElements<
+        TRemainingElements,
+        `${_Prefix}${TArrayElement},`,
+        _Elements
+      >
+    : ArrayElements<
+        TRemainingElements,
+        "",
+        [..._Elements, ArrayElement<`${_Prefix}${TArrayElement}`>]
+      >
+  : `${_Prefix}${TArrayElements}` extends ""
+    ? _Elements
+    : ArrayElement<`${_Prefix}${TArrayElements}`> extends never
+      ? never
+      : [..._Elements, ArrayElement<`${_Prefix}${TArrayElements}`>];
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#Array
@@ -358,8 +399,6 @@ type ObjectAttribute<TObjectAttribute extends string> =
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#ObjectAttributes
- *
- * Recursion must stay in tail position (hence `_Attributes`), otherwise each attribute counts towards typescript's instantiation depth limit.
  */
 type ObjectAttributes<
   TObjectAttributes extends string,
@@ -1032,49 +1071,43 @@ type FuncArgs<
   TFuncNamespace extends string,
   TFuncName extends string,
   _Prefix extends string = "",
-> = `${_Prefix}${TArgs}` extends ""
-  ? []
-  :
-      | (FuncArgParse<
+  _Args extends any[] = [],
+> = TArgs extends `${infer TFuncArg},${infer TFuncArgs}`
+  ? FuncArgParse<
+      `${_Prefix}${TFuncArg}`,
+      TFuncNamespace,
+      TFuncName
+    > extends never
+    ? FuncArgs<
+        TFuncArgs,
+        TFuncNamespace,
+        TFuncName,
+        `${_Prefix}${TFuncArg},`,
+        _Args
+      >
+    : FuncArgs<
+        TFuncArgs,
+        TFuncNamespace,
+        TFuncName,
+        "",
+        [
+          ..._Args,
+          FuncArgParse<`${_Prefix}${TFuncArg}`, TFuncNamespace, TFuncName>,
+        ]
+      >
+  : `${_Prefix}${TArgs}` extends ""
+    ? _Args
+    : FuncArgParse<
           `${_Prefix}${TArgs}`,
           TFuncNamespace,
           TFuncName,
           true
         > extends never
-          ? never
-          : [
-              FuncArgParse<
-                `${_Prefix}${TArgs}`,
-                TFuncNamespace,
-                TFuncName,
-                true
-              >,
-            ])
-      | (TArgs extends `${infer TFuncArg},${infer TFuncArgs}`
-          ?
-              | FuncArgs<
-                  TFuncArgs,
-                  TFuncNamespace,
-                  TFuncName,
-                  `${_Prefix}${TFuncArg},`
-                >
-              | (FuncArgParse<
-                  `${_Prefix}${TFuncArg}`,
-                  TFuncNamespace,
-                  TFuncName
-                > extends never
-                  ? never
-                  : FuncArgs<TFuncArgs, TFuncNamespace, TFuncName> extends never
-                    ? never
-                    : [
-                        FuncArgParse<
-                          `${_Prefix}${TFuncArg}`,
-                          TFuncNamespace,
-                          TFuncName
-                        >,
-                        ...FuncArgs<TFuncArgs, TFuncNamespace, TFuncName>,
-                      ])
-          : never);
+      ? never
+      : [
+          ..._Args,
+          FuncArgParse<`${_Prefix}${TArgs}`, TFuncNamespace, TFuncName, true>,
+        ];
 
 // https://github.com/sanity-io/groq-js/blob/28dee3d75e9e32722dfb2291e1f58e1418e11bb8/src/parser.ts#L382
 // before() and after() return ContextNodes instead
@@ -1256,9 +1289,12 @@ type Range<TExpression extends string> = {
 type SquareBracketTraversal<
   TExpression extends string,
   _Prefix extends string = "",
+  _Matches = never,
 > = TExpression extends `${infer TBase}[${infer TBracketExpression}]`
-  ?
-      | SquareBracketTraversal<`${TBracketExpression}]`, `${_Prefix}${TBase}[`>
+  ? SquareBracketTraversal<
+      `${TBracketExpression}]`,
+      `${_Prefix}${TBase}[`,
+      | _Matches
       | (Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
           ? never
           :
@@ -1325,12 +1361,11 @@ type SquareBracketTraversal<
                         }
                       : never
                     : never))
-  : never;
+    >
+  : _Matches;
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#AttributeAccess
- *
- * Recursion must stay in tail position. Only the last split can have an identifier on the right, so we only parse the base then.
  */
 type AttributeAccess<
   TExpression extends string,
@@ -1372,20 +1407,23 @@ type ProjectionInner<TBase extends string, TProjection extends string> =
 type Projection<
   TExpression extends string,
   _Prefix extends string = "",
+  _Matches = never,
 > = TExpression extends `${infer TBase}|{${infer TProjection}}`
-  ?
-      | Projection<`${TProjection}}`, `${_Prefix}${TBase}|{`>
-      | ProjectionInner<`${_Prefix}${TBase}`, TProjection>
+  ? Projection<
+      `${TProjection}}`,
+      `${_Prefix}${TBase}|{`,
+      _Matches | ProjectionInner<`${_Prefix}${TBase}`, TProjection>
+    >
   : TExpression extends `${infer TBase}{${infer TProjection}}`
-    ?
-        | Projection<`${TProjection}}`, `${_Prefix}${TBase}{`>
-        | ProjectionInner<`${_Prefix}${TBase}`, TProjection>
-    : never;
+    ? Projection<
+        `${TProjection}}`,
+        `${_Prefix}${TBase}{`,
+        _Matches | ProjectionInner<`${_Prefix}${TBase}`, TProjection>
+      >
+    : _Matches;
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#Dereference
- *
- * Recursion must stay in tail position. Only the last split can have an identifier on the right, so we only parse the base then.
  */
 type Dereference<
   TExpression extends string,
@@ -1526,6 +1564,26 @@ interface BooleanOperators {
   };
 }
 
+type BooleanOperand<
+  TOperand extends string,
+  TOp extends keyof BooleanOperators,
+  TLeft,
+> = [TLeft] extends [never]
+  ? Exclude<ParseInner<TOperand>, BooleanOperators[TOp]["leftLevel"]>
+  : Exclude<
+        ParseInner<TOperand>,
+        BooleanOperators[TOp]["rightLevel"]
+      > extends never
+    ? never
+    : {
+        left: TLeft;
+        right: Exclude<
+          ParseInner<TOperand>,
+          BooleanOperators[TOp]["rightLevel"]
+        >;
+        type: BooleanOperators[TOp]["type"];
+      };
+
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#And
  * @link https://spec.groq.dev/GROQ-1.revision1/#Or
@@ -1534,35 +1592,27 @@ type BooleanOperator<
   TExpression extends string,
   TOp extends keyof BooleanOperators | null = null,
   _Prefix extends string = "",
+  _Left = never,
 > = TOp extends null
   ? {
       [TOp in keyof BooleanOperators]: BooleanOperator<TExpression, TOp>;
     }[keyof BooleanOperators]
-  : TExpression extends `${infer TLeft}${TOp}${infer TRight}`
-    ?
-        | BooleanOperator<TRight, TOp, `${_Prefix}${TLeft}${TOp}`>
-        | (Exclude<
-            ParseInner<`${_Prefix}${TLeft}`>,
-            BooleanOperators[NonNullable<TOp>]["leftLevel"]
-          > extends never
-            ? never
-            : Exclude<
-                  ParseInner<TRight>,
-                  BooleanOperators[NonNullable<TOp>]["rightLevel"]
-                > extends never
-              ? never
-              : {
-                  left: Exclude<
-                    ParseInner<`${_Prefix}${TLeft}`>,
-                    BooleanOperators[NonNullable<TOp>]["leftLevel"]
-                  >;
-                  right: Exclude<
-                    ParseInner<TRight>,
-                    BooleanOperators[NonNullable<TOp>]["rightLevel"]
-                  >;
-                  type: BooleanOperators[NonNullable<TOp>]["type"];
-                })
-    : never;
+  : TExpression extends `${infer TOperand}${TOp}${infer TRemaining}`
+    ? BooleanOperand<
+        `${_Prefix}${TOperand}`,
+        NonNullable<TOp>,
+        _Left
+      > extends never
+      ? BooleanOperator<TRemaining, TOp, `${_Prefix}${TOperand}${TOp}`, _Left>
+      : BooleanOperator<
+          TRemaining,
+          TOp,
+          "",
+          BooleanOperand<`${_Prefix}${TOperand}`, NonNullable<TOp>, _Left>
+        >
+    : [_Left] extends [never]
+      ? never
+      : BooleanOperand<`${_Prefix}${TExpression}`, NonNullable<TOp>, _Left>;
 
 interface PrefixOperators {
   "!": { level: Exclude<Level9, NegNode>; type: "Not" };
@@ -1630,8 +1680,6 @@ interface Operators {
  * @link https://spec.groq.dev/GROQ-1.revision1/#Slash
  * @link https://spec.groq.dev/GROQ-1.revision1/#Percent
  * @link https://spec.groq.dev/GROQ-1.revision1/#StarStar
- *
- * Recursion must stay in tail position (hence `_Matches`).
  */
 type OpCall<
   TExpression extends string,
@@ -1772,12 +1820,15 @@ type EvaluateAccessElement<
     : null
   : never;
 
-type FlattenDoubleArray<TArray extends any[][]> = TArray extends []
-  ? []
+type FlattenDoubleArray<
+  TArray extends any[][],
+  _Result extends any[] = [],
+> = TArray extends []
+  ? _Result
   : TArray extends [infer THead extends any[], ...infer TTail extends any[][]]
-    ? [...THead, ...FlattenDoubleArray<TTail>]
+    ? FlattenDoubleArray<TTail, [..._Result, ...THead]>
     : TArray extends (infer TElement extends any[])[]
-      ? TElement[number][]
+      ? [..._Result, ...TElement[number][]]
       : never;
 
 type EvaluateArrayElement<
@@ -2324,23 +2375,24 @@ type EvaluateSelectAlternatives<
   TAlternatives extends SelectAlternativeNode[],
   TFallback extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
+  _Result = never,
 > = TAlternatives extends []
-  ? Evaluate<TFallback, TScope>
+  ? _Result | Evaluate<TFallback, TScope>
   : TAlternatives extends [
         infer TFirstAlternative extends SelectAlternativeNode,
         ...infer TRemainingAlternatives extends SelectAlternativeNode[],
       ]
-    ?
-        | (Evaluate<TFirstAlternative["condition"], TScope> extends true
-            ? never
-            : EvaluateSelectAlternatives<
-                TRemainingAlternatives,
-                TFallback,
-                TScope
-              >)
-        | (true extends Evaluate<TFirstAlternative["condition"], TScope>
-            ? Evaluate<TFirstAlternative["value"], TScope>
-            : never)
+    ? Evaluate<TFirstAlternative["condition"], TScope> extends true
+      ? _Result | Evaluate<TFirstAlternative["value"], TScope>
+      : EvaluateSelectAlternatives<
+          TRemainingAlternatives,
+          TFallback,
+          TScope,
+          | _Result
+          | (true extends Evaluate<TFirstAlternative["condition"], TScope>
+              ? Evaluate<TFirstAlternative["value"], TScope>
+              : never)
+        >
     : never;
 
 /**
