@@ -2,18 +2,38 @@
   "name": "@portabletext-typed/types",
   "version": "0.0.0-development",
   "description": "@portabletext/types with typed generics. Mostly internal for other packages in the monorepo.",
-  "keywords": ["portable-text"],
+  "keywords": [
+    "portable-text"
+  ],
   "homepage": "https://github.com/saiichihashimoto/sanity-typed/tree/main/packages/pt-types",
   "bugs": "https://github.com/saiichihashimoto/sanity-typed/issues",
-  "repository": "github:saiichihashimoto/sanity-typed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saiichihashimoto/sanity-typed.git"
+  },
   "funding": {
     "type": "individual",
     "url": "https://github.com/sponsors/saiichihashimoto"
   },
   "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./src/internal": {
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.mjs",
+      "require": "./dist/internal.js"
+    }
+  },
   "main": "dist/index.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "npm run build -- --no-clean"
@@ -22,11 +42,11 @@
     "type-fest": "4.30.2"
   },
   "devDependencies": {
-    "@portabletext/types": "2.0.13",
+    "@portabletext/types": "4.0.1",
     "@sanity-typed/tsconfig": "0.0.0-development"
   },
   "peerDependencies": {
-    "@portabletext/types": "^2.0.2",
+    "@portabletext/types": "^4.0.1",
     "typescript": "5.7.2 || 5.7.3"
   }
 }

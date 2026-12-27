@@ -26,6 +26,8 @@
     - [VSCode](#vscode)
   - [`Type instantiation is excessively deep and possibly infinite`](#type-instantiation-is-excessively-deep-and-possibly-infinite)
 - [Breaking Changes](#breaking-changes)
+  - [5 to 6](#5-to-6)
+    - [Node Requirement to ^22.14.0](#node-requirement-to-22140)
   - [4 to 5](#4-to-5)
     - [Typescript version from 5.7.2 <= x <= 5.7.3](#typescript-version-from-572--x--573)
   - [3 to 4](#3-to-4)
@@ -150,7 +152,7 @@ export const client = createClient<SanityValues>({
 });
 
 export const makeTypedQuery = async () =>
-  client.fetch('*[_type=="product"]{_id,productName,tags}');
+  await client.fetch('*[_type=="product"]{_id,productName,tags}');
 /**
  *  typeof makeTypedQuery === () => Promise<{
  *    _id: string;
@@ -188,7 +190,7 @@ export const client = createClient<SanityValues>({
 
 export const makeTypedQuery = async () =>
   /** No need for createGroqBuilder, `q` is already typed! */
-  client.fetch((q) =>
+  await client.fetch((q) =>
     q.star
       .filterByType("product")
       .project({ _id: true, productName: true, tags: true })
@@ -294,16 +296,12 @@ Another solution would be to keep old configs around, just to derive their types
 
 ```typescript
 const config = defineConfig({
-  schema: {
-    types: [foo],
-  },
+  schema: { types: [foo] },
   plugins: [myPlugin()],
 });
 
 const oldConfig = defineConfig({
-  schema: {
-    types: [oldFoo],
-  },
+  schema: { types: [oldFoo] },
   plugins: [myPlugin()],
 });
 
@@ -340,6 +338,12 @@ You might run into the dreaded `Type instantiation is excessively deep and possi
 People will sometimes create a repo with their issue. _Please_ open a PR with a minimal test instead. Without a PR there will be no tests reflecting your issue and it may appear again in a regression. Forking a github repo to make a PR is a more welcome way to contribute to an open source library.
 
 ## Breaking Changes
+
+### 5 to 6
+
+#### Node Requirement to ^22.14.0
+
+The required Node version is now ^22.14.0. Older versions are no longer supported and newer versions will be added as we validate them.
 
 ### 4 to 5
 
