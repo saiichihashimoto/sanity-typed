@@ -200,39 +200,21 @@ describe("specific issues", () => {
     const dataset = [
       {
         _id: "id",
-        obj7: {
-          a: "a",
-          b: "b",
-          c: "c",
-          d: "d",
-          e: "e",
-          f: "f",
-          g: "g",
-        },
+        obj7: { a: "a", b: "b", c: "c", d: "d", e: "e", f: "f", g: "g" },
       },
     ] as const;
 
     const result = await (await evaluate(tree, { dataset })).get();
 
     const expectedResult = [
-      {
-        1: "a",
-        2: "b",
-        3: "c",
-        4: "d",
-        5: "e",
-        6: "f",
-        7: "g",
-      },
+      { 1: "a", 2: "b", 3: "c", 4: "d", 5: "e", 6: "f", 7: "g" },
     ] as const;
 
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<
         typeof query,
-        ScopeFromPartialContext<{
-          dataset: WritableDeep<typeof dataset>;
-        }>
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
   });
@@ -371,26 +353,27 @@ describe("specific issues", () => {
     const result = await (await evaluate(tree, { dataset })).get();
 
     const expectedResult = [
-      {
-        1: "a",
-        2: "b",
-        3: "c",
-        4: "d",
-        5: "e",
-        6: "f",
-        7: "g",
-        8: "h",
-      },
+      { 1: "a", 2: "b", 3: "c", 4: "d", 5: "e", 6: "f", 7: "g", 8: "h" },
     ] as const;
 
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<
         typeof query,
-        ScopeFromPartialContext<{
-          dataset: WritableDeep<typeof dataset>;
-        }>
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("#638 with dereferences", () => {
+    const query =
+      '*[_id=="id"]{"1":a.a->name,"2":a.b->name,"3":a.c->name,"4":a.d->name,"5":a.e->name,"6":a.f->name,"7":a.g->name,"8":a.h->name}';
+
+    const tree = parse(query);
+
+    expect(tree).toHaveProperty("expr.expr.attributes.length", 8);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<8>();
   });
 });

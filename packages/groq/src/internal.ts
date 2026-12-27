@@ -358,31 +358,30 @@ type ObjectAttribute<TObjectAttribute extends string> =
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#ObjectAttributes
+ *
+ * Recursion must stay in tail position (hence `_Attributes`), otherwise each attribute counts towards typescript's instantiation depth limit.
  */
 type ObjectAttributes<
   TObjectAttributes extends string,
   _Prefix extends string = "",
-> = `${_Prefix}${TObjectAttributes}` extends ""
-  ? []
-  :
-      | (ObjectAttribute<`${_Prefix}${TObjectAttributes}`> extends never
-          ? never
-          : [ObjectAttribute<`${_Prefix}${TObjectAttributes}`>])
-      | (TObjectAttributes extends `${infer TObjectAttribute},${infer TRemainingAttributes}`
-          ?
-              | ObjectAttributes<
-                  TRemainingAttributes,
-                  `${_Prefix}${TObjectAttribute},`
-                >
-              | (ObjectAttribute<`${_Prefix}${TObjectAttribute}`> extends never
-                  ? never
-                  : ObjectAttributes<TRemainingAttributes> extends never
-                    ? never
-                    : [
-                        ObjectAttribute<`${_Prefix}${TObjectAttribute}`>,
-                        ...ObjectAttributes<TRemainingAttributes>,
-                      ])
-          : never);
+  _Attributes extends any[] = [],
+> = TObjectAttributes extends `${infer TObjectAttribute},${infer TRemainingAttributes}`
+  ? ObjectAttribute<`${_Prefix}${TObjectAttribute}`> extends never
+    ? ObjectAttributes<
+        TRemainingAttributes,
+        `${_Prefix}${TObjectAttribute},`,
+        _Attributes
+      >
+    : ObjectAttributes<
+        TRemainingAttributes,
+        "",
+        [..._Attributes, ObjectAttribute<`${_Prefix}${TObjectAttribute}`>]
+      >
+  : `${_Prefix}${TObjectAttributes}` extends ""
+    ? _Attributes
+    : ObjectAttribute<`${_Prefix}${TObjectAttributes}`> extends never
+      ? never
+      : [..._Attributes, ObjectAttribute<`${_Prefix}${TObjectAttributes}`>];
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#Object
@@ -1330,27 +1329,27 @@ type SquareBracketTraversal<
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#AttributeAccess
+ *
+ * Recursion must stay in tail position. Only the last split can have an identifier on the right, so we only parse the base then.
  */
 type AttributeAccess<
   TExpression extends string,
   _Prefix extends string = "",
 > = TExpression extends `${infer TBase}.${infer TIdentifier}`
-  ?
-      | AttributeAccess<TIdentifier, `${_Prefix}${TBase}.`>
-      | (Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
-          ? never
-          : Identifier<TIdentifier> extends never
-            ? never
-            : MaybeMap<
-                Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
-                {
-                  base: MaybeMapBase<
-                    Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
-                  >;
-                  name: TIdentifier;
-                  type: "AccessAttribute";
-                }
-              >)
+  ? Identifier<TIdentifier> extends never
+    ? AttributeAccess<TIdentifier, `${_Prefix}${TBase}.`>
+    : Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
+      ? never
+      : MaybeMap<
+          Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
+          {
+            base: MaybeMapBase<
+              Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
+            >;
+            name: TIdentifier;
+            type: "AccessAttribute";
+          }
+        >
   : never;
 
 type ProjectionInner<TBase extends string, TProjection extends string> =
@@ -1385,40 +1384,42 @@ type Projection<
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#Dereference
+ *
+ * Recursion must stay in tail position. Only the last split can have an identifier on the right, so we only parse the base then.
  */
 type Dereference<
   TExpression extends string,
   _Prefix extends string = "",
 > = TExpression extends `${infer TBase}->${infer TIdentifier}`
-  ?
-      | Dereference<TIdentifier, `${_Prefix}${TBase}->`>
-      | (Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
-          ? never
-          : TIdentifier extends ""
-            ? MaybeMap<
-                Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
-                {
-                  base: MaybeMapBase<
-                    Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
-                  >;
-                  type: "Deref";
-                }
-              >
-            : Identifier<TIdentifier> extends never
-              ? never
-              : MaybeMap<
-                  Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
-                  {
-                    base: {
-                      base: MaybeMapBase<
-                        Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
-                      >;
-                      type: "Deref";
-                    };
-                    name: TIdentifier;
-                    type: "AccessAttribute";
-                  }
-                >)
+  ? TIdentifier extends ""
+    ? Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
+      ? never
+      : MaybeMap<
+          Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
+          {
+            base: MaybeMapBase<
+              Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
+            >;
+            type: "Deref";
+          }
+        >
+    : Identifier<TIdentifier> extends never
+      ? Dereference<TIdentifier, `${_Prefix}${TBase}->`>
+      : Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10> extends never
+        ? never
+        : MaybeMap<
+            Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
+            {
+              base: {
+                base: MaybeMapBase<
+                  Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>
+                >;
+                type: "Deref";
+              };
+              name: TIdentifier;
+              type: "AccessAttribute";
+            }
+          >
   : never;
 
 /**
@@ -1629,11 +1630,14 @@ interface Operators {
  * @link https://spec.groq.dev/GROQ-1.revision1/#Slash
  * @link https://spec.groq.dev/GROQ-1.revision1/#Percent
  * @link https://spec.groq.dev/GROQ-1.revision1/#StarStar
+ *
+ * Recursion must stay in tail position (hence `_Matches`).
  */
 type OpCall<
   TExpression extends string,
   TOp extends keyof Operators | null = null,
   _Prefix extends string = "",
+  _Matches = never,
 > = TOp extends null
   ? { [TOp in keyof Operators]: OpCall<TExpression, TOp> }[keyof Operators]
   : TExpression extends `${infer TLeft}${Operators[NonNullable<TOp>] extends {
@@ -1641,16 +1645,15 @@ type OpCall<
       }
         ? ` ${TOp} `
         : TOp}${infer TRight}`
-    ?
-        | OpCall<
-            TRight,
-            TOp,
-            `${_Prefix}${TLeft}${Operators[NonNullable<TOp>] extends {
-              withSpaces: true;
-            }
-              ? ` ${TOp} `
-              : TOp}`
-          >
+    ? OpCall<
+        TRight,
+        TOp,
+        `${_Prefix}${TLeft}${Operators[NonNullable<TOp>] extends {
+          withSpaces: true;
+        }
+          ? ` ${TOp} `
+          : TOp}`,
+        | _Matches
         | (Exclude<
             ParseInner<`${_Prefix}${TLeft}`>,
             Operators[NonNullable<TOp>]["leftLevel"]
@@ -1673,7 +1676,8 @@ type OpCall<
                   >;
                   type: "OpCall";
                 })
-    : never;
+      >
+    : _Matches;
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#In
