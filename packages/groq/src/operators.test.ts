@@ -6,6 +6,7 @@ import type { WritableDeep } from "type-fest";
 
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("operators", () => {
   describe("&&", () => {
@@ -366,6 +367,22 @@ describe("operators", () => {
         WritableDeep<typeof expectedResult>
       >();
     });
+
+    it("many &&", () => {
+      const query = repeat("a#", "&&", 50);
+
+      expect(parse(query)).toHaveProperty("right.name", "a49");
+      expectType<Parse<typeof query>["right"]["name"]>().toStrictEqual<"a49">();
+    });
+
+    it("many && with comparisons", () => {
+      const query = `*[${repeat('a#=="x"', "&&", 25)}]` as const;
+
+      expect(parse(query)).toHaveProperty("expr.right.left.name", "a24");
+      expectType<
+        Parse<typeof query>["expr"]["right"]["left"]["name"]
+      >().toStrictEqual<"a24">();
+    });
   });
 
   describe("||", () => {
@@ -725,6 +742,13 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+    });
+
+    it("many ||", () => {
+      const query = repeat("a#", "||", 50);
+
+      expect(parse(query)).toHaveProperty("right.name", "a49");
+      expectType<Parse<typeof query>["right"]["name"]>().toStrictEqual<"a49">();
     });
   });
 

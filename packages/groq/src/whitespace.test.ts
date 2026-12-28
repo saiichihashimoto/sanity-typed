@@ -1,8 +1,10 @@
-import { describe, it } from "@jest/globals";
+import { describe, expect, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
+import { parse } from "groq-js";
 
 import type { Parse } from ".";
 import type { CleanGROQ } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("whitespace", () => {
   it("removes whitespace from queries", () => {
@@ -79,5 +81,21 @@ describe("whitespace", () => {
                                                                                                                                          "movies": *[ _type == "movie" && director._ref == ^._id ]
                                                                                                                                      }`>
     >().toStrictEqual<'*[_type=="director"&&birthYear>=1970]{name,birthYear,"movies":*[_type=="movie"&&director._ref==^._id]}'>();
+  });
+
+  it("removes whitespace from many attributes", () => {
+    const query = `*{\n${repeat('  "f#": a#', ",\n", 50)}\n}` as const;
+
+    expect(parse(query)).toHaveProperty("expr.expr.attributes.length", 50);
+    expectType<
+      Parse<typeof query>["expr"]["expr"]["attributes"]["length"]
+    >().toStrictEqual<50>();
+  });
+
+  it("ignores whitespace in many single quoted strings", () => {
+    const query = `[${repeat("'a #'", ", ", 50)}]` as const;
+
+    expect(parse(query)).toHaveProperty("elements.length", 50);
+    expectType<Parse<typeof query>["elements"]["length"]>().toStrictEqual<50>();
   });
 });

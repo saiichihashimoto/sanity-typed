@@ -6,6 +6,7 @@ import type { WritableDeep } from "type-fest";
 
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
+import { repeat } from "./test-utils";
 
 describe("pipe functions", () => {
   describe("global", () => {
@@ -236,6 +237,13 @@ describe("pipe functions", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    });
+
+    it("order() with many arguments", () => {
+      const query = `*|order(${repeat("a# asc", ",", 50)})` as const;
+
+      expect(parse(query)).toHaveProperty("args.length", 50);
+      expectType<Parse<typeof query>["args"]["length"]>().toStrictEqual<50>();
     });
   });
 
