@@ -186,28 +186,20 @@ export const createClient = <
       );
 
       const result = parseResult(
-        // @ts-expect-error -- TODO Not sure
         await (
-          await evaluate(
+          await evaluate(parse(query, { params }), {
+            params,
+            dataset: [...(await datasetByIdPromise).values()],
             // @ts-expect-error -- TODO Not sure
-            parse(query, { params }),
-            {
-              params,
-              dataset: [...(await datasetByIdPromise).values()],
-              // @ts-expect-error -- TODO Not sure
-              sanity: config,
-            }
-          )
+            sanity: config,
+          })
         ).get()
       );
       const end = performance.now();
 
       const { filterResponse = true } = options ?? {};
 
-      return !filterResponse
-        ? // @ts-expect-error -- TODO Not sure
-          { result, query, ms: end - start }
-        : result;
+      return !filterResponse ? { result, query, ms: end - start } : result;
     },
     listen: {} as SanityClient<DocumentValues<SanityValues>>["listen"],
     getDocument: async <const TId extends string>(id: TId) =>

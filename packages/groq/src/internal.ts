@@ -1303,8 +1303,7 @@ type SquareBracketTraversal<
                   : ConstantEvaluate<
                         ParseInner<TBracketExpression>
                       > extends string
-                    ? // @ts-expect-error -- TODO Type instantiation is excessively deep and possibly infinite.
-                      MaybeMap<
+                    ? MaybeMap<
                         Exclude<ParseInner<`${_Prefix}${TBase}`>, Level10>,
                         {
                           base: MaybeMapBase<
@@ -1859,15 +1858,18 @@ type EvaluateArray<
   : never;
 
 /**
+ * Distributes over unions, so nullable arrays stay nullable arrays.
+ */
+type CoerceArray<TBase> = TBase extends any[] ? TBase : null;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateArrayPostfix()
  */
 type EvaluateArrayPostfix<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends ArrayCoerceNode
-  ? Evaluate<TNode["base"], TScope> extends any[]
-    ? Evaluate<TNode["base"], TScope>
-    : null
+  ? CoerceArray<Evaluate<TNode["base"], TScope>>
   : never;
 
 /**
@@ -2084,28 +2086,27 @@ interface EmptyObject {
   [key: string]: never;
 }
 
+/**
+ * Distributes over unions, so nullable arrays stay nullable arrays.
+ */
 type EvaluateMapElements<
-  TBases extends any[],
+  TBases,
   TExpression extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
-> = {
-  [index in keyof TBases]: Evaluate<
-    TExpression,
-    NestedScope<TBases[index], TScope>
-  >;
-};
+> = TBases extends any[]
+  ? {
+      [index in keyof TBases]: Evaluate<
+        TExpression,
+        NestedScope<TBases[index], TScope>
+      >;
+    }
+  : null;
 
 type EvaluateMap<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends MapNode
-  ? Evaluate<TNode["base"], TScope> extends any[]
-    ? EvaluateMapElements<
-        Evaluate<TNode["base"], TScope>,
-        TNode["expr"],
-        TScope
-      >
-    : null
+  ? EvaluateMapElements<Evaluate<TNode["base"], TScope>, TNode["expr"], TScope>
   : never;
 
 /**
@@ -2162,8 +2163,7 @@ type EvaluateMath<
               : null
             : Evaluate<TNode["left"], TScope> extends string
               ? Evaluate<TNode["right"], TScope> extends string
-                ? // @ts-expect-error -- TODO Type instantiation is excessively deep and possibly infinite.
-                  `${Evaluate<TNode["left"], TScope>}${Evaluate<
+                ? `${Evaluate<TNode["left"], TScope>}${Evaluate<
                     TNode["right"],
                     TScope
                   >}`
@@ -2324,7 +2324,8 @@ type EvaluatePipeFuncCall<
       ? TFuncIdentifier extends keyof PipeFunctions<any, any>[TFuncNamespace]
         ? EvaluateFuncArgs<TNode["args"], TScope> extends any[]
           ? Evaluate<TNode["base"], TScope> extends any[]
-            ? PipeFunctions<
+            ? // @ts-expect-error -- TODO Type instantiation is excessively deep and possibly infinite.
+              PipeFunctions<
                 Evaluate<TNode["base"], TScope>,
                 EvaluateFuncArgs<TNode["args"], TScope>
               >[TFuncNamespace][TFuncIdentifier]
@@ -2363,12 +2364,19 @@ type EvaluateProjection<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends ProjectionNode
-  ? Evaluate<TNode["base"], TScope> extends null
+  ? Evaluate<TNode["base"], TScope> extends null | undefined
     ? null
-    : Evaluate<
-        TNode["expr"],
-        NestedScope<Evaluate<TNode["base"], TScope>, TScope>
-      >
+    :
+        | Evaluate<
+            TNode["expr"],
+            NestedScope<NonNullable<Evaluate<TNode["base"], TScope>>, TScope>
+          >
+        | (Extract<
+            Evaluate<TNode["base"], TScope>,
+            null | undefined
+          > extends never
+            ? never
+            : null)
   : never;
 
 type EvaluateSelectAlternatives<
@@ -2448,6 +2456,10 @@ type EvaluateThis<
 
 type EvaluateValue<TNode extends ExprNode> = Extract<TNode, ValueNode>["value"];
 
+/**
+ * Inferring TResult keeps typescript from aliasing the resulting union as Evaluate<...>.
+ * Otherwise, comparing results (ie nullable arrays) computes the variance of Evaluate, hitting "Type instantiation is excessively deep and possibly infinite".
+ */
 type EvaluateExpression<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
@@ -2482,7 +2494,9 @@ type EvaluateExpression<
   | EvaluateSelector<TNode>
   | EvaluateSlice<TNode, TScope>
   | EvaluateThis<TNode, TScope>
-  | EvaluateValue<TNode>;
+  | EvaluateValue<TNode> extends infer TResult
+  ? TResult
+  : never;
 
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#NewRootScope()
