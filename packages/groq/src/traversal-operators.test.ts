@@ -1216,6 +1216,151 @@ describe("traversal operators", () => {
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
   });
 
+  it("foo[] (with optional array)", async () => {
+    const query = "foo[]";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      type: "ArrayCoerce",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = {} as { foo?: string[] };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as string[] | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo[]{name} (with optional array)", async () => {
+    const query = "foo[]{name}";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: {
+        base: { name: "foo", type: "AccessAttribute" },
+        type: "ArrayCoerce",
+      },
+      expr: {
+        base: { type: "This" },
+        expr: {
+          attributes: [
+            {
+              name: "name",
+              type: "ObjectAttributeValue",
+              value: { name: "name", type: "AccessAttribute" },
+            },
+          ],
+          type: "Object",
+        },
+        type: "Projection",
+      },
+      type: "Map",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = {} as { foo?: { name: string }[] };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as { name: string }[] | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo{name} (with optional object)", async () => {
+    const query = "foo{name}";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      expr: {
+        attributes: [
+          {
+            name: "name",
+            type: "ObjectAttributeValue",
+            value: { name: "name", type: "AccessAttribute" },
+          },
+        ],
+        type: "Object",
+      },
+      type: "Projection",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = {} as { foo?: { name: string } };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as { name: string } | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo{name} (with nullable object)", async () => {
+    const query = "foo{name}";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      expr: {
+        attributes: [
+          {
+            name: "name",
+            type: "ObjectAttributeValue",
+            value: { name: "name", type: "AccessAttribute" },
+          },
+        ],
+        type: "Object",
+      },
+      type: "Projection",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = { foo: null } as { foo: { name: string } | null };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as { name: string } | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
   it("$param->", async () => {
     const query = "$param->";
 
@@ -1951,6 +2096,163 @@ describe("traversal operators", () => {
     const expectedResult = [
       { 1: "a", 2: "b", 3: "c", 4: "d", 5: "e", 6: "f", 7: "g", 8: "h" },
     ] as const;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("#641 projecting an optional array field", async () => {
+    // https://github.com/saiichihashimoto/sanity-typed/issues/641
+    const query = `
+    *[_type == "foo" && type == "links"]{
+        _id,
+        title,
+        links[]{
+            _key,
+            title,
+            url,
+            target
+        }
+    }
+`;
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: {
+        base: { type: "Everything" },
+        expr: {
+          left: {
+            left: { name: "_type", type: "AccessAttribute" },
+            op: "==",
+            right: { type: "Value", value: "foo" },
+            type: "OpCall",
+          },
+          right: {
+            left: { name: "type", type: "AccessAttribute" },
+            op: "==",
+            right: { type: "Value", value: "links" },
+            type: "OpCall",
+          },
+          type: "And",
+        },
+        type: "Filter",
+      },
+      expr: {
+        base: { type: "This" },
+        expr: {
+          attributes: [
+            {
+              name: "_id",
+              type: "ObjectAttributeValue",
+              value: { name: "_id", type: "AccessAttribute" },
+            },
+            {
+              name: "title",
+              type: "ObjectAttributeValue",
+              value: { name: "title", type: "AccessAttribute" },
+            },
+            {
+              name: "links",
+              type: "ObjectAttributeValue",
+              value: {
+                base: {
+                  base: { name: "links", type: "AccessAttribute" },
+                  type: "ArrayCoerce",
+                },
+                expr: {
+                  base: { type: "This" },
+                  expr: {
+                    attributes: [
+                      {
+                        name: "_key",
+                        type: "ObjectAttributeValue",
+                        value: { name: "_key", type: "AccessAttribute" },
+                      },
+                      {
+                        name: "title",
+                        type: "ObjectAttributeValue",
+                        value: { name: "title", type: "AccessAttribute" },
+                      },
+                      {
+                        name: "url",
+                        type: "ObjectAttributeValue",
+                        value: { name: "url", type: "AccessAttribute" },
+                      },
+                      {
+                        name: "target",
+                        type: "ObjectAttributeValue",
+                        value: { name: "target", type: "AccessAttribute" },
+                      },
+                    ],
+                    type: "Object",
+                  },
+                  type: "Projection",
+                },
+                type: "Map",
+              },
+            },
+          ],
+          type: "Object",
+        },
+        type: "Projection",
+      },
+      type: "Map",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const dataset = [
+      { _id: "without-links", _type: "foo", title: "title", type: "links" },
+      {
+        _id: "with-links",
+        _type: "foo",
+        links: [{ _key: "key", target: "_blank", title: "link" }],
+        title: "title",
+        type: "links",
+      },
+    ] as {
+      _id: string;
+      _type: "foo";
+      links?: {
+        _key: string;
+        target?: "_blank" | "_self";
+        title?: string;
+        url?: string;
+      }[];
+      title: string;
+      type: "about" | "links" | "social";
+    }[];
+
+    const result = await (await evaluate(tree, { dataset })).get();
+
+    const expectedResult = [
+      { _id: "without-links", links: null, title: "title" },
+      {
+        _id: "with-links",
+        links: [{ _key: "key", target: "_blank", title: "link", url: null }],
+        title: "title",
+      },
+    ] as {
+      _id: string;
+      links:
+        | {
+            _key: string;
+            target: "_blank" | "_self" | null;
+            title: string | null;
+            url: string | null;
+          }[]
+        | null;
+      title: string;
+    }[];
 
     expect(result).toStrictEqual(expectedResult);
     expectType<
