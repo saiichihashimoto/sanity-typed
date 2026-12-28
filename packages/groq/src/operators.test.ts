@@ -1220,7 +1220,34 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/509
+        WritableDeep<typeof expectedResult>
+      >();
+    });
+
+    it('0 in "a"..."b"', async () => {
+      const query = '0 in "a"..."b"';
+
+      const tree = parse(query);
+
+      const expectedTree = {
+        base: { type: "Value", value: 0 },
+        isInclusive: false,
+        left: { type: "Value", value: "a" },
+        right: { type: "Value", value: "b" },
+        type: "InRange",
+      } as const;
+
+      expect(tree).toStrictEqual(expectedTree);
+      expectType<Parse<typeof query>>().toStrictEqual<
+        WritableDeep<typeof expectedTree>
+      >();
+
+      const result = await (await evaluate(tree)).get();
+
+      const expectedResult = null;
+
+      expect(result).toStrictEqual(expectedResult);
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
     });

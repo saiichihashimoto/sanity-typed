@@ -2078,8 +2078,17 @@ type EvaluateIn<
 /**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateIn()
  */
-type EvaluateInRange<TNode extends ExprNode> = TNode extends InRangeNode
-  ? boolean
+type EvaluateInRange<
+  TNode extends ExprNode,
+  TScope extends Scope<Context<any[], any>>,
+> = TNode extends InRangeNode
+  ? Evaluate<TNode["base"], TScope> extends number
+    ? Evaluate<TNode["left"], TScope> extends number
+      ? Evaluate<TNode["right"], TScope> extends number
+        ? boolean
+        : null
+      : null
+    : null
   : never;
 
 interface EmptyObject {
@@ -2477,7 +2486,7 @@ type EvaluateExpression<
   | EvaluateFilter<TNode, TScope>
   | EvaluateFuncCall<TNode, TScope>
   | EvaluateIn<TNode, TScope>
-  | EvaluateInRange<TNode>
+  | EvaluateInRange<TNode, TScope>
   | EvaluateMap<TNode, TScope>
   | EvaluateMatch<TNode, TScope>
   | EvaluateMath<TNode, TScope>
