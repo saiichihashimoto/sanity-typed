@@ -8,6 +8,61 @@ import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues, ReferenceValue, SlugValue } from ".";
 
 describe("block", () => {
+  it("#415 object -> array -> block", () => {
+    // https://github.com/saiichihashimoto/sanity-typed/issues/415
+    const config = defineConfig({
+      dataset: "dataset",
+      projectId: "projectId",
+      schema: {
+        types: [
+          defineType({
+            type: "object",
+            name: "foo",
+            fields: [
+              defineField({
+                name: "bar",
+                type: "array",
+                of: [defineArrayMember({ type: "block" })],
+              }),
+            ],
+          }),
+        ],
+      },
+    });
+
+    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
+      _type: "foo";
+      bar?: {
+        _key: string;
+        _type: "block";
+        children: {
+          _key: string;
+          _type: "span";
+          [decorator]:
+            | "code"
+            | "em"
+            | "strike-through"
+            | "strong"
+            | "underline";
+          marks: string[];
+          text: string;
+        }[];
+        level?: number;
+        listItem?: "bullet" | "number";
+        markDefs: never[];
+        style:
+          | "blockquote"
+          | "h1"
+          | "h2"
+          | "h3"
+          | "h4"
+          | "h5"
+          | "h6"
+          | "normal";
+      }[];
+    }>();
+  });
+
   describe("defineArrayMember", () => {
     it("infers PortableTextBlock", () => {
       const config = defineConfig({
