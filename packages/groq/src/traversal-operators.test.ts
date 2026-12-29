@@ -3,6 +3,8 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { ReferenceValue } from "@sanity-typed/types";
+
 import type { ExecuteQuery, Parse } from ".";
 import type {
   ScopeFromPartialContext,
@@ -40,6 +42,92 @@ describe("traversal operators", () => {
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("foo.bar (with optional object)", async () => {
+    const query = "foo.bar";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      name: "bar",
+      type: "AccessAttribute",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = {} as { foo?: { bar: string } };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as string | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo.bar (with nullable object)", async () => {
+    const query = "foo.bar";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      name: "bar",
+      type: "AccessAttribute",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = { foo: null } as { foo: { bar: string } | null };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = null as string | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo.bar (with union of objects)", async () => {
+    const query = "foo.bar";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      name: "bar",
+      type: "AccessAttribute",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const root = { foo: { bar: "a" } } as {
+      foo: { bar: string } | { baz: number };
+    };
+
+    const result = await (await evaluate(tree, { root })).get();
+
+    const expectedResult = "a" as string | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
+    >().toStrictEqual<typeof expectedResult>();
   });
 
   it("foo.bar.baz", async () => {
@@ -1397,6 +1485,126 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  it("foo-> (with optional reference)", async () => {
+    const query = "foo->";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      type: "Deref",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const dataset = [{ _type: "bar", _id: "id", value: "foo" }] as const;
+
+    const root = {} as { foo?: ReferenceValue<"bar"> };
+
+    const result = await (await evaluate(tree, { dataset, root })).get();
+
+    const expectedResult = null as {
+      _id: "id";
+      _type: "bar";
+      value: "foo";
+    } | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo-> (with nullable reference)", async () => {
+    const query = "foo->";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { name: "foo", type: "AccessAttribute" },
+      type: "Deref",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const dataset = [{ _type: "bar", _id: "id", value: "foo" }] as const;
+
+    const root = { foo: null } as { foo: ReferenceValue<"bar"> | null };
+
+    const result = await (await evaluate(tree, { dataset, root })).get();
+
+    const expectedResult = null as {
+      _id: "id";
+      _type: "bar";
+      value: "foo";
+    } | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >().toStrictEqual<typeof expectedResult>();
+  });
+
+  it("foo->value (with optional reference)", async () => {
+    const query = "foo->value";
+
+    const tree = parse(query);
+
+    const expectedTree = {
+      base: { base: { name: "foo", type: "AccessAttribute" }, type: "Deref" },
+      name: "value",
+      type: "AccessAttribute",
+    } as const;
+
+    expect(tree).toStrictEqual(expectedTree);
+    expectType<Parse<typeof query>>().toStrictEqual<
+      WritableDeep<typeof expectedTree>
+    >();
+
+    const dataset = [{ _type: "bar", _id: "id", value: "foo" }] as const;
+
+    const root = {} as { foo?: ReferenceValue<"bar"> };
+
+    const result = await (await evaluate(tree, { dataset, root })).get();
+
+    const expectedResult = null as "foo" | null;
+
+    expect(result).toStrictEqual(expectedResult);
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >().toStrictEqual<typeof expectedResult>();
   });
 
   it("$param->value", async () => {

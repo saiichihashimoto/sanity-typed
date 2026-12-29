@@ -1781,6 +1781,17 @@ type EvaluateBaseOrThis<
   : TScope["this"];
 
 /**
+ * Distributes over unions, so nullable objects have nullable attributes.
+ */
+type AccessAttributeOf<TBase, TName extends string> = TBase extends object
+  ? TBase extends { [name in TName]: infer TValue }
+    ? TValue
+    : TBase extends { [name in TName]?: infer TValue }
+      ? TValue | undefined
+      : null
+  : null;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateAttributeAccess()
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateThisAttribute()
  */
@@ -1788,17 +1799,7 @@ type EvaluateAccessAttribute<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends AccessAttributeNode
-  ? EvaluateBaseOrThis<TNode, TScope> extends object
-    ? EvaluateBaseOrThis<TNode, TScope> extends {
-        [name in TNode["name"]]: infer TValue;
-      }
-      ? TValue
-      : EvaluateBaseOrThis<TNode, TScope> extends {
-            [name in TNode["name"]]?: infer TValue;
-          }
-        ? TValue | undefined
-        : null
-    : null
+  ? AccessAttributeOf<EvaluateBaseOrThis<TNode, TScope>, TNode["name"]>
   : never;
 
 /**
@@ -1931,24 +1932,33 @@ type EvaluateContext<
   : never;
 
 /**
+ * Distributes over unions, so nullable references dereference to nullable documents.
+ */
+type DereferenceValue<
+  TBase,
+  TDataset extends any[],
+> = TBase extends SetOptional<
+  ReferenceValue<infer TReferenced>,
+  typeof referenced
+> & { _ref: infer TRef }
+  ? IsNever<
+      Extract<TDataset[number], { _id: TRef; _type: TReferenced }>
+    > extends true
+    ? null
+    : Extract<TDataset[number], { _id: TRef; _type: TReferenced }>
+  : null;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateDereference()
  */
 type EvaluateDereference<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends DerefNode
-  ? Evaluate<TNode["base"], TScope> extends SetOptional<
-      ReferenceValue<infer TReferenced>,
-      typeof referenced
-    > & { _ref: infer TRef }
-    ? TScope["context"]["dataset"] extends (infer TDataset)[]
-      ? IsNever<
-          Extract<TDataset, { _id: TRef; _type: TReferenced }>
-        > extends true
-        ? null
-        : Extract<TDataset, { _id: TRef; _type: TReferenced }>
-      : null
-    : null
+  ? DereferenceValue<
+      Evaluate<TNode["base"], TScope>,
+      TScope["context"]["dataset"]
+    >
   : never;
 
 type Not<TBoolean, Enabled extends boolean = true> = TBoolean extends boolean
