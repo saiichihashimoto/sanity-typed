@@ -60,11 +60,23 @@ const isTransaction = <
   transaction instanceof Transaction
   || transaction instanceof ObservableTransaction;
 
+/**
+ * The `referenced` symbol only exists for type inference, so mock data
+ * shouldn't have to provide it. This makes it optional, however deeply nested.
+ */
+type WithOptionalReferenced<T> = T extends { [referenced]: string }
+  ? SetOptional<T, typeof referenced>
+  : T extends object
+    ? { [key in keyof T]: WithOptionalReferenced<T[key]> }
+    : T;
+
 export const createClient = <
   const SanityValues extends { [type: string]: any },
 >(
   config: ClientConfig & {
-    documents: MaybeFunction<MaybePromise<DocumentValues<SanityValues>[]>>;
+    documents: MaybeFunction<
+      MaybePromise<WithOptionalReferenced<DocumentValues<SanityValues>>[]>
+    >;
   }
 ) => {
   type TDocument = DocumentValues<SanityValues>;
@@ -72,9 +84,9 @@ export const createClient = <
   const datasetByIdPromise = (async () =>
     new Map<string, TDocument>(
       (
-        await (typeof config.documents === "function"
+        (await (typeof config.documents === "function"
           ? config.documents()
-          : config.documents)
+          : config.documents)) as TDocument[]
       ).map((doc) => [doc._id, doc] as [string, TDocument])
     ))();
 
