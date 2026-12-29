@@ -1874,6 +1874,28 @@ type EvaluateArrayPostfix<
   : never;
 
 /**
+ * Distributes over unions, so boolean operands resolve to every possible result.
+ *
+ * ConstantEvaluate has no scope, so non-constant operands are never. They could be
+ * anything, so they're treated as boolean rather than making the whole expression never.
+ */
+type CombineBooleans<TLeft, TRight, TStronger, TWeaker> = [TLeft] extends [
+  never,
+]
+  ? CombineBooleans<boolean, TRight, TStronger, TWeaker>
+  : [TRight] extends [never]
+    ? CombineBooleans<TLeft, boolean, TStronger, TWeaker>
+    : TLeft extends TStronger
+      ? TStronger
+      : TRight extends TStronger
+        ? TStronger
+        : TLeft extends TWeaker
+          ? TRight extends TWeaker
+            ? TWeaker
+            : null
+          : null;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateAnd()
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateOr()
  */
@@ -1890,19 +1912,12 @@ type EvaluateBooleanOperator<
         BooleanOperators[keyof BooleanOperators],
         { type: TType }
       > extends { stronger: infer TStronger; weaker: infer TWeaker }
-      ? boolean extends Evaluate<TLeft, TScope>
-        ? Evaluate<TRight, TScope>
-        : boolean extends Evaluate<TRight, TScope>
-          ? Evaluate<TLeft, TScope>
-          : Evaluate<TLeft, TScope> extends TStronger
-            ? TStronger
-            : Evaluate<TRight, TScope> extends TStronger
-              ? TStronger
-              : Evaluate<TLeft, TScope> extends TWeaker
-                ? Evaluate<TRight, TScope> extends TWeaker
-                  ? TWeaker
-                  : null
-                : null
+      ? CombineBooleans<
+          Evaluate<TLeft, TScope>,
+          Evaluate<TRight, TScope>,
+          TStronger,
+          TWeaker
+        >
       : never
     : never
   : never;
@@ -1970,6 +1985,48 @@ type Not<TBoolean, Enabled extends boolean = true> = TBoolean extends boolean
   : null;
 
 /**
+ * Whether a primitive has exactly one value, ie 5 but not number or `foo${string}`.
+ * Objects with non-literal keys have index signatures, which empty objects are assignable to.
+ */
+type IsSingleValue<TValue extends boolean | number | string | null> = {
+  [key in never]: unknown;
+} extends { [key in `${TValue}`]: unknown }
+  ? false
+  : true;
+
+/**
+ * Distributes over unions, so any pairs with differing results become boolean.
+ * Only primitives and DateTimes can be equal, arrays and objects never are.
+ * Operands we know nothing about (ie any, or never from ConstantEvaluate) are boolean.
+ *
+ * @link https://spec.groq.dev/GROQ-1.revision1/#Equality()
+ */
+type IsEqual<TLeft, TRight> = true extends
+  | IsNever<TLeft>
+  | IsNever<TRight>
+  | (unknown extends TLeft | TRight ? true : false)
+  ? boolean
+  : TLeft extends null | undefined
+    ? TRight extends null | undefined
+      ? true
+      : false
+    : TLeft extends DateTime
+      ? TRight extends DateTime
+        ? boolean
+        : false
+      : TLeft extends boolean | number | string
+        ? TRight extends boolean | number | string
+          ? IsNever<TLeft & TRight> extends true
+            ? false
+            : IsSingleValue<TLeft> | IsSingleValue<TRight> extends true
+              ? true
+              : boolean
+          : false
+        : TRight extends any
+          ? false
+          : never;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateEquality()
  */
 type EvaluateEquality<
@@ -1977,14 +2034,10 @@ type EvaluateEquality<
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends OpCallNode & { op: "!=" | "==" }
   ? Not<
-      Evaluate<TNode["left"], TScope> extends Evaluate<TNode["right"], TScope>
-        ? true
-        : Evaluate<TNode["right"], TScope> extends Evaluate<
-              TNode["left"],
-              TScope
-            >
-          ? true
-          : false,
+      IsEqual<
+        Evaluate<TNode["left"], TScope>,
+        Evaluate<TNode["right"], TScope>
+      >,
       TNode["op"] extends "!=" ? true : false
     >
   : never;
@@ -1997,6 +2050,9 @@ type EvaluateEverything<
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends EverythingNode ? TScope["context"]["dataset"] : never;
 
+/**
+ * Elements that might match (ie the condition is boolean) are kept.
+ */
 type EvaluateFilterElement<
   TElement,
   TFilterExpression extends ExprNode,
@@ -2005,7 +2061,7 @@ type EvaluateFilterElement<
   ? never
   : Evaluate<TFilterExpression, NestedScope<TElement, TScope>> extends never
     ? never
-    : Evaluate<TFilterExpression, NestedScope<TElement, TScope>> extends true
+    : true extends Evaluate<TFilterExpression, NestedScope<TElement, TScope>>
       ? [TElement]
       : [];
 
