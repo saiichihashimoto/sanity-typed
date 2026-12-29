@@ -91,6 +91,35 @@ describe("#939 references in documents", () => {
     ]);
   });
 
+  it("accepts weak references without requiring _weak", async () => {
+    type WeakFoo = AnySanityDocument & {
+      _type: "foo";
+      bar: ReferenceValue<"bar", true>;
+    };
+
+    const result = await createClient<{ bar: Bar; foo: WeakFoo }>({
+      documents: [
+        barDoc,
+        { ...fooBase, bar: { _type: "reference", _ref: "bar-id" } },
+        {
+          ...fooBase,
+          _id: "foo-id-2",
+          bar: { _type: "reference", _ref: "bar-id", _weak: true },
+        },
+      ],
+    }).fetch('*[_type == "foo"]');
+
+    expectType<typeof result>().toEqual<WeakFoo[]>();
+    expect(result).toStrictEqual([
+      { ...fooBase, bar: { _type: "reference", _ref: "bar-id" } },
+      {
+        ...fooBase,
+        _id: "foo-id-2",
+        bar: { _type: "reference", _ref: "bar-id", _weak: true },
+      },
+    ]);
+  });
+
   it("infers the referenced document when dereferencing", async () => {
     const result = await createClient<Values>({
       documents: [
