@@ -2121,24 +2121,53 @@ type EvaluateFuncCall<
   : never;
 
 /**
+ * Compares each element separately, since merging them into a union loses which ones are definitely equal.
+ */
+type ElementMatches<TLeft, TArray extends readonly any[]> = {
+  [Index in keyof TArray]: IsEqual<TLeft, TArray[Index]> extends true
+    ? "always"
+    : IsEqual<TLeft, TArray[Index]> extends false
+      ? "never"
+      : "maybe";
+}[number];
+
+/**
+ * Distributes over unions, so any members with differing results become boolean.
+ * Arrays without a fixed length might be empty, so they never definitely include anything.
+ * Operands we know nothing about (ie any, or never from ConstantEvaluate) could be anything.
+ */
+type IsIn<TLeft, TRight> = [TLeft] extends [never]
+  ? IsIn<unknown, TRight>
+  : [TRight] extends [never]
+    ? boolean | null
+    : unknown extends TRight
+      ? boolean | null
+      : TRight extends readonly any[]
+        ? TLeft extends any
+          ? [ElementMatches<TLeft, TRight>] extends ["never"]
+            ? false
+            : number extends TRight["length"]
+              ? boolean
+              : "always" extends ElementMatches<TLeft, TRight>
+                ? true
+                : boolean
+          : never
+        : TRight extends Path
+          ? TLeft extends string
+            ? boolean
+            : unknown extends TLeft
+              ? boolean | null
+              : null
+          : null;
+
+/**
  * @link https://spec.groq.dev/GROQ-1.revision1/#EvaluateIn()
  */
 type EvaluateIn<
   TNode extends ExprNode,
   TScope extends Scope<Context<any[], any>>,
 > = TNode extends OpCallNode & { op: "in" }
-  ? Evaluate<TNode["right"], TScope> extends any[]
-    ? Evaluate<TNode["left"], TScope> extends Evaluate<
-        TNode["right"],
-        TScope
-      >[number]
-      ? true
-      : false
-    : Evaluate<TNode["right"], TScope> extends Path
-      ? Evaluate<TNode["left"], TScope> extends string
-        ? boolean
-        : null
-      : never
+  ? IsIn<Evaluate<TNode["left"], TScope>, Evaluate<TNode["right"], TScope>>
   : never;
 
 /**
