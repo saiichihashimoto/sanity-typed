@@ -134,7 +134,7 @@ describe("operators", () => {
 
       const result = await (await evaluate(tree, { params })).get();
 
-      const expectedResult = true;
+      const expectedResult = true as boolean;
 
       expect(result).toStrictEqual(expectedResult);
       expectType<
@@ -196,7 +196,7 @@ describe("operators", () => {
 
       const result = await (await evaluate(tree, { params })).get();
 
-      const expectedResult = true;
+      const expectedResult = true as boolean;
 
       expect(result).toStrictEqual(expectedResult);
       expectType<
@@ -541,7 +541,7 @@ describe("operators", () => {
 
       const result = await (await evaluate(tree, { params })).get();
 
-      const expectedResult = true as false;
+      const expectedResult = true as boolean;
 
       expect(result).toStrictEqual(expectedResult);
       expectType<
@@ -603,7 +603,7 @@ describe("operators", () => {
 
       const result = await (await evaluate(tree, { params })).get();
 
-      const expectedResult = true as false;
+      const expectedResult = true as boolean;
 
       expect(result).toStrictEqual(expectedResult);
       expectType<
@@ -938,6 +938,456 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+    });
+  });
+
+  describe("equality of non-literals", () => {
+    // https://github.com/saiichihashimoto/sanity-typed/issues/333
+    const params = {
+      array: [1] as number[],
+      boolean: true as boolean,
+      five: 5,
+      nullable: null as number | null,
+      number: 5 as number,
+      object: { foo: "foo" },
+      oneOrTwo: 2 as 1 | 2,
+      prefixed: "foo-bar" as `foo-${string}`,
+      string: "foo" as string,
+      threeOrFour: 3 as 3 | 4,
+      twoOrThree: 2 as 2 | 3,
+    } as const;
+
+    type TestScope = ScopeFromPartialContext<{ parameters: typeof params }>;
+
+    const evaluateBoth = async (equal: string, notEqual: string) => [
+      await (await evaluate(parse(equal, { params }), { params })).get(),
+      await (await evaluate(parse(notEqual, { params }), { params })).get(),
+    ];
+
+    it("1+2==3", async () => {
+      const equal = "1+2==3";
+      const notEqual = "1+2!=3";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$number==$number", async () => {
+      const equal = "$number==$number";
+      const notEqual = "$number!=$number";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$number==5", async () => {
+      const equal = "$number==5";
+      const notEqual = "$number!=5";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("5==$number", async () => {
+      const equal = "5==$number";
+      const notEqual = "5!=$number";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it('$string=="foo"', async () => {
+      const equal = '$string=="foo"';
+      const notEqual = '$string!="foo"';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$boolean==true", async () => {
+      const equal = "$boolean==true";
+      const notEqual = "$boolean!=true";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$nullable==null", async () => {
+      const equal = "$nullable==null";
+      const notEqual = "$nullable!=null";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$nullable==5", async () => {
+      const equal = "$nullable==5";
+      const notEqual = "$nullable!=5";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$oneOrTwo==$twoOrThree", async () => {
+      const equal = "$oneOrTwo==$twoOrThree";
+      const notEqual = "$oneOrTwo!=$twoOrThree";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$oneOrTwo==2", async () => {
+      const equal = "$oneOrTwo==2";
+      const notEqual = "$oneOrTwo!=2";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$oneOrTwo==$oneOrTwo", async () => {
+      const equal = "$oneOrTwo==$oneOrTwo";
+      const notEqual = "$oneOrTwo!=$oneOrTwo";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it('$prefixed=="foo-bar"', async () => {
+      const equal = '$prefixed=="foo-bar"';
+      const notEqual = '$prefixed!="foo-bar"';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$prefixed==$prefixed", async () => {
+      const equal = "$prefixed==$prefixed";
+      const notEqual = "$prefixed!=$prefixed";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it('$prefixed=="bar"', async () => {
+      const equal = '$prefixed=="bar"';
+      const notEqual = '$prefixed!="bar"';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it('dateTime("2020-01-01T00:00:00Z")==dateTime("2020-01-01T00:00:00Z")', async () => {
+      const equal =
+        'dateTime("2020-01-01T00:00:00Z")==dateTime("2020-01-01T00:00:00Z")';
+      const notEqual =
+        'dateTime("2020-01-01T00:00:00Z")!=dateTime("2020-01-01T00:00:00Z")';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<boolean>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$five==5", async () => {
+      const equal = "$five==5";
+      const notEqual = "$five!=5";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<ExecuteQuery<typeof equal, TestScope>>().toStrictEqual<true>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("null==null", async () => {
+      const equal = "null==null";
+      const notEqual = "null!=null";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<ExecuteQuery<typeof equal, TestScope>>().toStrictEqual<true>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("true==true", async () => {
+      const equal = "true==true";
+      const notEqual = "true!=true";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<ExecuteQuery<typeof equal, TestScope>>().toStrictEqual<true>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("true==false", async () => {
+      const equal = "true==false";
+      const notEqual = "true!=false";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it('"foo"=="foo"', async () => {
+      const equal = '"foo"=="foo"';
+      const notEqual = '"foo"!="foo"';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        true,
+        false,
+      ]);
+      expectType<ExecuteQuery<typeof equal, TestScope>>().toStrictEqual<true>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("$oneOrTwo==$threeOrFour", async () => {
+      const equal = "$oneOrTwo==$threeOrFour";
+      const notEqual = "$oneOrTwo!=$threeOrFour";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it("$number==$string", async () => {
+      const equal = "$number==$string";
+      const notEqual = "$number!=$string";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it('5=="5"', async () => {
+      const equal = '5=="5"';
+      const notEqual = '5!="5"';
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it("$number==null", async () => {
+      const equal = "$number==null";
+      const notEqual = "$number!=null";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it("$array==$array", async () => {
+      const equal = "$array==$array";
+      const notEqual = "$array!=$array";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it("$object==$object", async () => {
+      const equal = "$object==$object";
+      const notEqual = "$object!=$object";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
+    });
+
+    it("$array==$number", async () => {
+      const equal = "$array==$number";
+      const notEqual = "$array!=$number";
+
+      await expect(evaluateBoth(equal, notEqual)).resolves.toStrictEqual([
+        false,
+        true,
+      ]);
+      expectType<
+        ExecuteQuery<typeof equal, TestScope>
+      >().toStrictEqual<false>();
+      expectType<
+        ExecuteQuery<typeof notEqual, TestScope>
+      >().toStrictEqual<true>();
     });
   });
 

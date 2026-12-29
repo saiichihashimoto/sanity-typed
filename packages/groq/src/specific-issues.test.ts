@@ -94,6 +94,137 @@ describe("specific issues", () => {
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
   });
 
+  describe("#333", () => {
+    // https://github.com/saiichihashimoto/sanity-typed/issues/333
+    interface Foo {
+      _type: "foo";
+      name: string;
+    }
+
+    interface Bar {
+      _type: "bar";
+      name: string;
+    }
+
+    const dataset = [
+      { _type: "foo", name: "a" },
+      { _type: "bar", name: "b" },
+    ] as (Bar | Foo)[];
+    const params = { a: "a" as string, b: "b" as string };
+
+    type TestScope = ScopeFromPartialContext<{
+      dataset: typeof dataset;
+      parameters: typeof params;
+    }>;
+
+    it("*[name == $a]", async () => {
+      const query = "*[name == $a]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it("*[name != $a]", async () => {
+      const query = "*[name != $a]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it('*[_type == "foo" && name == $a]', async () => {
+      const query = '*[_type == "foo" && name == $a]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        Foo[]
+      >();
+    });
+
+    it('*[_type == "foo" || name == $b]', async () => {
+      const query = '*[_type == "foo" || name == $b]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([
+        { _type: "foo", name: "a" },
+        { _type: "bar", name: "b" },
+      ]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it("*[name == $a && name != $b]", async () => {
+      const query = "*[name == $a && name != $b]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it('*[_type == "foo" && name > "0"]', async () => {
+      const query = '*[_type == "foo" && name > "0"]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        Foo[]
+      >();
+    });
+
+    it('*[_type == "foo"]{ "isA": name == $a }', async () => {
+      const query = '*[_type == "foo"]{ "isA": name == $a }';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ isA: true }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        { isA: boolean }[]
+      >();
+    });
+
+    it('*[_type == "foo"]{ "value": select(name == $a => 1, 2) }', async () => {
+      const query = '*[_type == "foo"]{ "value": select(name == $a => 1, 2) }';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ value: 1 }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        { value: 1 | 2 }[]
+      >();
+    });
+  });
+
   describe("#702", () => {
     // https://github.com/saiichihashimoto/sanity-typed/issues/702
     interface Assistant {

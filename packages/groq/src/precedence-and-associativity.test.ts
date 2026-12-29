@@ -834,9 +834,9 @@ describe("precedence and associativity", () => {
         const expectedResult = false as boolean;
 
         expect(result).toStrictEqual(expectedResult);
-        expectType<ExecuteQuery<typeof query>>()
-          // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/333
-          .toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          WritableDeep<typeof expectedResult>
+        >();
       });
 
       it("1==2+3==4", async () => {
@@ -1232,12 +1232,12 @@ describe("precedence and associativity", () => {
 
         const result = await (await evaluate(tree)).get();
 
-        const expectedResult = false;
+        const expectedResult = false as boolean;
 
         expect(result).toStrictEqual(expectedResult);
-        expectType<ExecuteQuery<typeof query>>()
-          // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/333
-          .toStrictEqual<WritableDeep<typeof expectedTree>>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          WritableDeep<typeof expectedResult>
+        >();
       });
 
       it("1==2*3==4", async () => {
@@ -1787,9 +1787,9 @@ describe("precedence and associativity", () => {
         const expectedResult = false as boolean;
 
         expect(result).toStrictEqual(expectedResult);
-        expectType<ExecuteQuery<typeof query>>()
-          // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/333
-          .toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          WritableDeep<typeof expectedResult>
+        >();
       });
 
       it("2==3**4==5", async () => {
