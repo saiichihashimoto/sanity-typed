@@ -110,7 +110,11 @@ describe("specific issues", () => {
       { _type: "foo", name: "a" },
       { _type: "bar", name: "b" },
     ] as (Bar | Foo)[];
-    const params = { a: "a" as string, b: "b" as string };
+    const params = {
+      a: "a" as string,
+      b: "b" as string,
+      names: ["a"] as string[],
+    };
 
     type TestScope = ScopeFromPartialContext<{
       dataset: typeof dataset;
@@ -221,6 +225,97 @@ describe("specific issues", () => {
       expect(result).toStrictEqual([{ value: 1 }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
         { value: 1 | 2 }[]
+      >();
+    });
+
+    it('*[name in ["a","c"]]', async () => {
+      const query = '*[name in ["a","c"]]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it('*[!(name in ["a","c"])]', async () => {
+      const query = '*[!(name in ["a","c"])]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it("*[name in $names]", async () => {
+      const query = "*[name in $names]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it("*[!(name in $names)]", async () => {
+      const query = "*[!(name in $names)]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        (Bar | Foo)[]
+      >();
+    });
+
+    it('*[_type in ["foo"]]', async () => {
+      const query = '*[_type in ["foo"]]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        Foo[]
+      >();
+    });
+
+    it('*[!(_type in ["foo"])]', async () => {
+      const query = '*[!(_type in ["foo"])]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        Bar[]
+      >();
+    });
+
+    it('*[_type in ["foo"] && name in $names]', async () => {
+      const query = '*[_type in ["foo"] && name in $names]';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { dataset, params })
+      ).get();
+
+      expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        Foo[]
       >();
     });
   });

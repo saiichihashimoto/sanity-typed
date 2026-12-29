@@ -941,6 +941,349 @@ describe("operators", () => {
     });
   });
 
+  describe("in with non-literals", () => {
+    const params = {
+      array: [1] as number[],
+      boolean: true as boolean,
+      empty: [] as number[],
+      five: 5,
+      nullable: null as number | null,
+      nullableArray: null as number[] | null,
+      number: 5 as number,
+      numberOrString: 5 as number | string,
+      oneOrThree: 3 as 1 | 3,
+      oneOrTwo: 2 as 1 | 2,
+      string: "a.b" as string,
+      threeOrFour: 3 as 3 | 4,
+    } as const;
+
+    type TestScope = ScopeFromPartialContext<{ parameters: typeof params }>;
+
+    it("1 in [1,2]", async () => {
+      const query = "1 in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("3 in [1,2]", async () => {
+      const query = "3 in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("null in [1,null]", async () => {
+      const query = "null in [1,null]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("$five in [1,5]", async () => {
+      const query = "$five in [1,5]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("$number in [1,2]", async () => {
+      const query = "$number in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$number in [5]", async () => {
+      const query = "$number in [5]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$oneOrThree in [1,2]", async () => {
+      const query = "$oneOrThree in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$oneOrTwo in [1,2]", async () => {
+      const query = "$oneOrTwo in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("$threeOrFour in [1,2]", async () => {
+      const query = "$threeOrFour in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("$nullable in [1,2]", async () => {
+      const query = "$nullable in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$boolean in [true]", async () => {
+      const query = "$boolean in [true]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$boolean in [true,false]", async () => {
+      const query = "$boolean in [true,false]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("$string in [1,2]", async () => {
+      const query = "$string in [1,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("1 in [$number,2]", async () => {
+      const query = "1 in [$number,2]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("1 in [$number,1]", async () => {
+      const query = "1 in [$number,1]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<true>();
+    });
+
+    it("$oneOrTwo in [1,$number]", async () => {
+      const query = "$oneOrTwo in [1,$number]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("1 in $array", async () => {
+      const query = "1 in $array";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("1 in $empty", async () => {
+      const query = "1 in $empty";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$number in $array", async () => {
+      const query = "$number in $array";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it("$string in $array", async () => {
+      const query = "$string in $array";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("1 in []", async () => {
+      const query = "1 in []";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("[1] in [[1]]", async () => {
+      const query = "[1] in [[1]]";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(false);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<false>();
+    });
+
+    it("1 in 5", async () => {
+      const query = "1 in 5";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBeNull();
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<null>();
+    });
+
+    it("1 in $nullableArray", async () => {
+      const query = "1 in $nullableArray";
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBeNull();
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        boolean | null
+      >();
+    });
+
+    it('$string in path("a.*")', async () => {
+      const query = '$string in path("a.*")';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBe(true);
+      expectType<
+        ExecuteQuery<typeof query, TestScope>
+      >().toStrictEqual<boolean>();
+    });
+
+    it('$numberOrString in path("a.*")', async () => {
+      const query = '$numberOrString in path("a.*")';
+
+      const result = await (
+        await evaluate(parse(query, { params }), { params })
+      ).get();
+
+      expect(result).toBeNull();
+      expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
+        boolean | null
+      >();
+    });
+  });
+
   describe("equality of non-literals", () => {
     // https://github.com/saiichihashimoto/sanity-typed/issues/333
     const params = {
