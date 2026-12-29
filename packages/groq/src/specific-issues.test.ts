@@ -96,18 +96,18 @@ describe("specific issues", () => {
 
   describe("#702", () => {
     // https://github.com/saiichihashimoto/sanity-typed/issues/702
-    type Assistant = {
+    interface Assistant {
       _id: string;
       _type: "assistant";
       model?: string;
       temperature: number;
-    };
+    }
 
-    type SiteSettings = {
+    interface SiteSettings {
       _id: string;
       _type: "siteSettings";
       assistant?: ReferenceValue<"assistant">;
-    };
+    }
 
     const dataset = [
       { _id: "assistantId", _type: "assistant", temperature: 0.2 },
