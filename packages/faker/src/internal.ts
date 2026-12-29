@@ -390,7 +390,6 @@ const referenceFaker =
   });
 
 const regexFaker = (regex: RegExp) => {
-  // TODO https://github.com/saiichihashimoto/sanity-typed/issues/613
   const randexp = new RandExp(regex);
 
   return (faker: Faker) => {
@@ -398,6 +397,55 @@ const regexFaker = (regex: RegExp) => {
       faker.number.int({ min, max });
 
     return randexp.gen();
+  };
+};
+
+const isInvertedRegex = ([, nameOrOptions, optionsMaybe]: any[]) =>
+  Boolean(
+    (typeof nameOrOptions === "object" ? nameOrOptions : optionsMaybe)?.invert
+  );
+
+const ATTEMPTS_PER_SOURCE = 20;
+
+/**
+ * There's no reliable way to generate a string that _doesn't_ match a regex (randexp ignores negative
+ * lookahead), so we generate strings until one doesn't match. Attempts are bounded, since some
+ * regexes match everything. Sources are tried in order, so later ones only matter when earlier ones
+ * can't avoid the regex, eg lorem always has whitespace.
+ */
+const notMatchingFaker = (
+  patterns: RegExp[],
+  sources: ((faker: Faker) => string)[]
+) => {
+  // The g and y flags make RegExp.test stateful
+  const regexes = patterns.map(
+    ({ source, flags }) => new RegExp(source, flags.replaceAll(/[gy]/g, ""))
+  );
+
+  const attempts = sources.flatMap((source) =>
+    Array.from({ length: ATTEMPTS_PER_SOURCE }, () => source)
+  );
+
+  return (faker: Faker) => {
+    const value = attempts.reduce<string | undefined>((found, source) => {
+      if (found !== undefined) {
+        return found;
+      }
+
+      const candidate = source(faker);
+
+      return regexes.some((regex) => regex.test(candidate))
+        ? undefined
+        : candidate;
+    }, undefined);
+
+    if (value === undefined) {
+      throw new Error(
+        `Could not generate a string that doesn't match ${patterns.join(", ")}. Use customFaker to provide a value.`
+      );
+    }
+
+    return value;
   };
 };
 
@@ -447,16 +495,57 @@ const stringAndTextFaker = <
         )
     );
 
-  return traversal.regex
-    ? regexFaker(traversal.regex![0]![0])
+  const regexes = (traversal.regex ?? []) as any[][];
+  const pattern = regexes.find((args) => !isInvertedRegex(args))?.[0] as
+    | RegExp
+    | undefined;
+  const invertedPatterns = regexes
+    .filter(isInvertedRegex)
+    .map(([invertedPattern]) => invertedPattern as RegExp);
+
+  const withCase = flow(
+    identity<string>,
+    (value) => (!traversal.uppercase ? value : value.toUpperCase()),
+    (value) => (!traversal.lowercase ? value : value.toLowerCase())
+  );
+
+  const baseFaker = pattern
+    ? regexFaker(pattern)
     : traversal.email
       ? (faker: Faker) => faker.internet.email()
       : (faker: Faker) =>
-          flow(
-            identity<string>,
-            (value) => (!traversal.uppercase ? value : value.toUpperCase()),
-            (value) => (!traversal.lowercase ? value : value.toLowerCase())
-          )(stringFaker(faker).slice(0, faker.number.int({ min, max })));
+          withCase(stringFaker(faker).slice(0, faker.number.int({ min, max })));
+
+  if (!invertedPatterns.length) {
+    return baseFaker;
+  }
+
+  if (pattern || traversal.email) {
+    return notMatchingFaker(invertedPatterns, [baseFaker]);
+  }
+
+  const lengthFrom = (from: number) => {
+    const shortest = Math.min(max, Math.max(min, from));
+
+    return { min: shortest, max: Math.min(max, shortest + 20) };
+  };
+
+  return notMatchingFaker(
+    invertedPatterns,
+    [
+      baseFaker,
+      (faker: Faker) =>
+        faker.string.alpha({ casing: "lower", length: lengthFrom(1) }),
+      (faker: Faker) => faker.string.alpha({ length: lengthFrom(1) }),
+      (faker: Faker) => faker.string.numeric({ length: lengthFrom(1) }),
+      (faker: Faker) => faker.string.symbol(lengthFrom(1)),
+      (faker: Faker) => faker.string.sample(lengthFrom(1)),
+      // For patterns matching anything short, eg /^.{0,100}$/
+      (faker: Faker) => faker.string.alpha({ length: lengthFrom(1000) }),
+      // For patterns matching any character, eg /./
+      ...(min > 0 ? [] : [() => ""]),
+    ].map((source) => flow(source, withCase))
+  );
 };
 
 const stringFaker = <

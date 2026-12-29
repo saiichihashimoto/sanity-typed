@@ -595,7 +595,7 @@ describe.each(Array.from({ length: 5 }).map((_, seed) => [{ seed }]))(
         >();
       });
 
-      it.failing("regex(pattern, { invert })", () => {
+      it("regex(pattern, { invert })", () => {
         const config = defineConfig({
           dataset: "dataset",
           projectId: "projectId",
@@ -618,14 +618,13 @@ describe.each(Array.from({ length: 5 }).map((_, seed) => [{ seed }]))(
 
         const zods = sanityConfigToZods(config);
 
-        // TODO https://github.com/saiichihashimoto/sanity-typed/issues/613
         expect(zods.foo.parse(fake)).toStrictEqual(fake);
         expectType<typeof fake>().toStrictEqual<
           InferSchemaValues<typeof config>["foo"]
         >();
       });
 
-      it.failing("regex(pattern, name, { invert })", () => {
+      it("regex(pattern, name, { invert })", () => {
         const config = defineConfig({
           dataset: "dataset",
           projectId: "projectId",
@@ -649,11 +648,79 @@ describe.each(Array.from({ length: 5 }).map((_, seed) => [{ seed }]))(
 
         const zods = sanityConfigToZods(config);
 
-        // TODO https://github.com/saiichihashimoto/sanity-typed/issues/613
         expect(zods.foo.parse(fake)).toStrictEqual(fake);
         expectType<typeof fake>().toStrictEqual<
           InferSchemaValues<typeof config>["foo"]
         >();
+      });
+
+      it.each<[string, (rule: any) => any]>([
+        ["whitespace", (Rule) => Rule.regex(/\s/, { invert: true })],
+        ["word characters", (Rule) => Rule.regex(/\w/, { invert: true })],
+        ["any character", (Rule) => Rule.regex(/./, { invert: true })],
+        ["short strings", (Rule) => Rule.regex(/^.{0,500}$/, { invert: true })],
+        ["empty string", (Rule) => Rule.regex(/^$/, { invert: true })],
+        ["global flag", (Rule) => Rule.regex(/[aeiou]/g, { invert: true })],
+        [
+          "multiple inverted",
+          (Rule) =>
+            Rule.regex(/\s/, { invert: true }).regex(/[a-z]/, "lower", {
+              invert: true,
+            }),
+        ],
+        [
+          "inverted before not inverted",
+          (Rule) => Rule.regex(/^bar$/, { invert: true }).regex(/^(bar|foo)$/),
+        ],
+        [
+          "min and max",
+          (Rule) => Rule.regex(/\s/, { invert: true }).min(5).max(8),
+        ],
+        [
+          "length and uppercase",
+          (Rule) => Rule.regex(/\s/, { invert: true }).length(6).uppercase(),
+        ],
+        ["email", (Rule) => Rule.regex(/^a/i, { invert: true }).email()],
+      ])("regex(pattern, { invert }) with %s", (_, validation) => {
+        const config = defineConfig({
+          dataset: "dataset",
+          projectId: "projectId",
+          schema: {
+            types: [defineType({ name: "foo", type: "string", validation })],
+          },
+        });
+        const sanityFaker = sanityConfigToFakerTyped(config, {
+          seed,
+          faker: { locale: [en, base] },
+        });
+
+        const fake = sanityFaker.foo();
+
+        const zods = sanityConfigToZods(config);
+
+        expect(zods.foo.parse(fake)).toStrictEqual(fake);
+      });
+
+      it("regex(pattern, { invert }) throws when everything matches", () => {
+        const config = defineConfig({
+          dataset: "dataset",
+          projectId: "projectId",
+          schema: {
+            types: [
+              defineType({
+                name: "foo",
+                type: "string",
+                validation: (Rule) => Rule.regex(/^/, { invert: true }),
+              }),
+            ],
+          },
+        });
+        const sanityFaker = sanityConfigToFakerTyped(config, {
+          seed,
+          faker: { locale: [en, base] },
+        });
+
+        expect(() => sanityFaker.foo()).toThrow("Use customFaker");
       });
     });
 
