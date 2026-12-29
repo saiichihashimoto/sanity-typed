@@ -3,6 +3,8 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { ReferenceValue } from "@sanity-typed/types";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
 
@@ -90,5 +92,75 @@ describe("specific issues", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+  });
+
+  describe("#702", () => {
+    // https://github.com/saiichihashimoto/sanity-typed/issues/702
+    type Assistant = {
+      _id: string;
+      _type: "assistant";
+      model?: string;
+      temperature: number;
+    };
+
+    type SiteSettings = {
+      _id: string;
+      _type: "siteSettings";
+      assistant?: ReferenceValue<"assistant">;
+    };
+
+    const dataset = [
+      { _id: "assistantId", _type: "assistant", temperature: 0.2 },
+      {
+        _id: "siteSettings",
+        _type: "siteSettings",
+        assistant: { _ref: "assistantId", _type: "reference" },
+      },
+    ] as (Assistant | SiteSettings)[];
+
+    it("projects a dereferenced optional reference", async () => {
+      const query = `*[_type == "siteSettings" && _id == "siteSettings"][0]{
+        assistant -> {
+          temperature,
+          model
+        }
+      }`;
+
+      const result = await (await evaluate(parse(query), { dataset })).get();
+
+      const expectedResult = {
+        assistant: { model: null, temperature: 0.2 },
+      } as {
+        assistant: { model: string | null; temperature: number } | null;
+      } | null;
+
+      expect(result).toStrictEqual(expectedResult);
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: typeof dataset }>
+        >
+      >().toStrictEqual<typeof expectedResult>();
+    });
+
+    it("dereferences an attribute of an element", async () => {
+      const query = '*[_type == "siteSettings"][0].assistant->';
+
+      const result = await (await evaluate(parse(query), { dataset })).get();
+
+      const expectedResult = {
+        _id: "assistantId",
+        _type: "assistant",
+        temperature: 0.2,
+      } as Assistant | null;
+
+      expect(result).toStrictEqual(expectedResult);
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: typeof dataset }>
+        >
+      >().toStrictEqual<typeof expectedResult>();
+    });
   });
 });
