@@ -146,6 +146,7 @@ describe("type DocumentValues", () => {
                 title?: string;
               };
             };
+            thumbHash?: string;
           };
           mimeType: string;
           originalFilename?: string;

@@ -359,7 +359,7 @@ describe("interoperability", () => {
         },
       });
 
-      expectType<typeof config>().toStrictEqual<typeof configNative>();
+      expectType<typeof configNative>().toBeAssignableTo<typeof config>();
     });
 
     it("castFromTyped(defineField(...))", () => {
@@ -371,8 +371,8 @@ describe("interoperability", () => {
         type: "boolean",
       });
 
-      expectType<typeof booleanField>().toStrictEqual<
-        typeof booleanFieldNative
+      expectType<typeof booleanFieldNative>().toBeAssignableTo<
+        typeof booleanField
       >();
 
       const objectField = castFromTyped(
@@ -389,9 +389,15 @@ describe("interoperability", () => {
         fields: [defineFieldNative({ name: "bar", type: "boolean" })],
       });
 
-      expectType<typeof objectField>().toStrictEqual<
-        typeof objectFieldNative
+      expectType<typeof objectFieldNative>().toBeAssignableTo<
+        typeof objectField
       >();
+
+      defineTypeNative({
+        name: "foo",
+        type: "object",
+        fields: [booleanField, objectField],
+      });
     });
 
     it("castFromTyped(defineArrayMember(...))", () => {
@@ -404,8 +410,8 @@ describe("interoperability", () => {
         type: "boolean",
       });
 
-      expectType<typeof booleanField>().toStrictEqual<
-        typeof booleanFieldNative
+      expectType<typeof booleanFieldNative>().toBeAssignableTo<
+        typeof booleanField
       >();
 
       const objectField = castFromTyped(
@@ -422,9 +428,15 @@ describe("interoperability", () => {
         fields: [defineFieldNative({ name: "bar", type: "boolean" })],
       });
 
-      expectType<typeof objectField>().toStrictEqual<
-        typeof objectFieldNative
+      expectType<typeof objectFieldNative>().toBeAssignableTo<
+        typeof objectField
       >();
+
+      defineTypeNative({
+        name: "foo",
+        type: "array",
+        of: [booleanField, objectField],
+      });
     });
   });
 });

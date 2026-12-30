@@ -4,6 +4,7 @@
   "compilerOptions": {
     "incremental": true,
     "jsx": "preserve",
+    "moduleResolution": "bundler",
     "baseUrl": "./src",
     "paths": { "sanity.config": ["../../example-studio/sanity.config.ts"] },
     "noEmit": true,
