@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -21,11 +23,9 @@ describe("slug", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "slug";
-        current: string;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -46,6 +46,12 @@ describe("slug", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["foo"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
   });
 
@@ -73,7 +79,7 @@ describe("slug", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{ _type: "slug"; current: string }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
   });
 
@@ -89,6 +95,10 @@ describe("slug", () => {
         _type: "foo";
         current: string;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen ignores the type's name, but we don't have source
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -109,7 +119,9 @@ describe("slug", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
   });
 });

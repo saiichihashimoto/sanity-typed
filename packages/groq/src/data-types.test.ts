@@ -3,6 +3,8 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialScope } from "./internal";
 import { repeat } from "./test-utils";
@@ -16,7 +18,9 @@ describe("base case", () => {
     );
     expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 });
 
@@ -39,7 +43,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -61,7 +65,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -83,7 +87,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -105,7 +109,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -117,7 +121,9 @@ describe("data types", () => {
     );
     expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it('"double quoted string"', async () => {
@@ -141,7 +147,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -166,7 +172,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -178,7 +184,9 @@ describe("data types", () => {
     );
     expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("'single quoted string'", async () => {
@@ -202,7 +210,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -227,7 +235,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -239,7 +247,9 @@ describe("data types", () => {
     );
     expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[]", async () => {
@@ -261,6 +271,10 @@ describe("data types", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -293,6 +307,10 @@ describe("data types", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,]", async () => {
@@ -323,6 +341,10 @@ describe("data types", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -360,6 +382,10 @@ describe("data types", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[1,[]", async () => {
@@ -370,7 +396,9 @@ describe("data types", () => {
     );
     expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[null,true,false,5.6,\"double quoted string\",'single quoted string']", async () => {
@@ -435,6 +463,10 @@ describe("data types", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[...[null]]", async () => {
@@ -474,6 +506,10 @@ describe("data types", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers null[][], but it's actually [null]
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -542,6 +578,10 @@ describe("data types", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("{}", async () => {
@@ -562,7 +602,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -593,7 +633,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -624,7 +664,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -660,7 +700,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -812,7 +852,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -851,7 +891,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -903,7 +943,7 @@ describe("data types", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 

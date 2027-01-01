@@ -3,6 +3,7 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
 import type { ReferenceValue } from "@sanity-typed/types";
 
 import type { ExecuteQuery, Parse } from ".";
@@ -331,6 +332,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers boolean | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*[1]", async () => {
@@ -454,6 +459,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 5 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,false][0..1]", async () => {
@@ -494,7 +503,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -536,7 +545,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -610,6 +619,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers false[], but it's actually false
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,false][true]", async () => {
@@ -650,6 +663,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,false][false]", async () => {
@@ -689,6 +706,10 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -737,6 +758,10 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -902,6 +927,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*[]", async () => {
@@ -955,7 +984,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -999,7 +1028,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1043,7 +1072,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1078,7 +1107,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1137,6 +1166,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it('[{"key":"value"}]|{key}', async () => {
@@ -1193,6 +1226,10 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 

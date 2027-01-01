@@ -1,9 +1,10 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
-import type { ImageCrop, ImageHotspot } from "sanity";
+
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
 
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
-import type { ImageValue, InferSchemaValues, ReferenceValue } from ".";
+import type { InferSchemaValues } from ".";
 
 describe("image", () => {
   it("#108 object -> array -> object -> object -> array -> object -> image", () => {
@@ -52,13 +53,9 @@ describe("image", () => {
       },
     });
 
-    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-      _type: "foo";
-      foo?: {
-        _key: string;
-        foo?: { foo?: { _key: string; foo?: ImageValue<false> }[] };
-      }[];
-    }>();
+    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+      TypegenSchemaValues<typeof config>["foo"]
+    >();
   });
 
   describe("defineArrayMember", () => {
@@ -77,11 +74,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -101,7 +96,9 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("adds hotspot fields", () => {
@@ -124,13 +121,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        crop: ImageCrop;
-        hotspot: ImageHotspot;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers ImageValue with fields", () => {
@@ -156,13 +149,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers required fields", () => {
@@ -191,12 +180,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -232,12 +218,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -265,10 +248,7 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("adds hotspot fields", () => {
@@ -295,12 +275,7 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        crop: ImageCrop;
-        hotspot: ImageHotspot;
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers ImageValue with fields", () => {
@@ -330,12 +305,7 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers required fields", () => {
@@ -368,11 +338,7 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: boolean;
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers nested objects", () => {
@@ -412,11 +378,7 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "image";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: { tar: number };
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
   });
 
@@ -428,10 +390,9 @@ describe("image", () => {
         schema: { types: [defineType({ name: "foo", type: "image" })] },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -452,7 +413,9 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("adds hotspot fields", () => {
@@ -470,12 +433,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        crop: ImageCrop;
-        hotspot: ImageHotspot;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers ImageValue with fields", () => {
@@ -496,12 +456,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -525,11 +482,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -560,11 +515,9 @@ describe("image", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.imageAsset", false>;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

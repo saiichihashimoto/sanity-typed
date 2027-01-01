@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 
 describe("math", () => {
@@ -52,7 +54,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -101,7 +103,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -152,6 +154,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers number | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::sum([null])", async () => {
@@ -191,6 +197,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers number
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::sum([])", async () => {
@@ -218,6 +228,10 @@ describe("math", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen infers never, but it's actually 0
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -266,7 +280,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -317,6 +331,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers number | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::avg([1,false,3])", async () => {
@@ -366,6 +384,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers number | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::avg([null])", async () => {
@@ -403,7 +425,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -432,6 +454,10 @@ describe("math", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen infers never, but it's actually null
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -480,7 +506,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -531,6 +557,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 1 | 3 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::min([1,false,3])", async () => {
@@ -580,6 +610,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 1 | 3 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::min([null])", async () => {
@@ -617,7 +651,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -646,6 +680,10 @@ describe("math", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen infers never, but it's actually null
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -694,7 +732,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -745,6 +783,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 1 | 3 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::max([1,false,3])", async () => {
@@ -794,6 +836,10 @@ describe("math", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 1 | 3 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("math::max([null])", async () => {
@@ -831,7 +877,7 @@ describe("math", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -860,6 +906,10 @@ describe("math", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen infers never, but it's actually null
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 });

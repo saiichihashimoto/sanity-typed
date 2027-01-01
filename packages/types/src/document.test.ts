@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -39,6 +41,10 @@ describe("document", () => {
         bar?: boolean;
         tar?: number;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -68,6 +74,12 @@ describe("document", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["foo"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -105,6 +117,10 @@ describe("document", () => {
         _updatedAt: string;
         bar: boolean;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -149,6 +165,10 @@ describe("document", () => {
         _updatedAt: string;
         bar: { tar: number };
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -189,6 +209,12 @@ describe("document", () => {
         bar?: boolean;
         tar?: number;
       }>();
+      expectType<
+        InferSchemaValues<typeof config>["foo"]["bar"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -229,6 +255,12 @@ describe("document", () => {
         _updatedAt: string;
         bar: boolean;
       }>();
+      expectType<
+        InferSchemaValues<typeof config>["foo"]["bar"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -276,6 +308,12 @@ describe("document", () => {
         _updatedAt: string;
         bar: { tar: number };
       }>();
+      expectType<
+        InferSchemaValues<typeof config>["foo"]["bar"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -298,15 +336,9 @@ describe("document", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -334,7 +366,9 @@ describe("document", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -358,14 +392,9 @@ describe("document", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -397,14 +426,9 @@ describe("document", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

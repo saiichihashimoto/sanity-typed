@@ -4,6 +4,8 @@ import { DateTime, evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
 import { repeat } from "./test-utils";
@@ -32,7 +34,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -58,7 +60,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -84,7 +86,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -110,7 +112,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -260,7 +262,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -286,7 +288,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -312,7 +314,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -338,7 +340,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -364,7 +366,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -408,7 +410,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -434,7 +436,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -460,7 +462,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -486,7 +488,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -636,7 +638,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -662,7 +664,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -688,7 +690,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -714,7 +716,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -740,7 +742,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -774,7 +776,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -799,7 +801,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -824,7 +826,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -853,7 +855,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -880,7 +882,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -909,7 +911,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -936,7 +938,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -1760,6 +1762,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -1788,6 +1794,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -1818,6 +1828,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -1846,6 +1860,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -1890,6 +1908,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers boolean
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('"not string" in ["string","another string"]', async () => {
@@ -1929,7 +1951,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -1959,6 +1981,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers unknown
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("5 in 0...1", async () => {
@@ -1986,6 +2012,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers unknown
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2015,6 +2045,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers unknown
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('0 in "a"..."b"', async () => {
@@ -2042,6 +2076,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers unknown
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2077,7 +2115,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2113,7 +2151,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2151,6 +2189,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers boolean, but it's actually null
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2179,6 +2221,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2221,6 +2267,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('["foobar","baz"] match "foo*"', async () => {
@@ -2261,6 +2311,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2317,6 +2371,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2342,7 +2400,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2459,7 +2517,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2578,7 +2636,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2606,6 +2664,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2662,6 +2724,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('{"foo":"bar"}+{"baz":"qux"}', async () => {
@@ -2705,7 +2771,7 @@ describe("operators", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2743,6 +2809,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support DateTime math
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2771,6 +2841,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2816,6 +2890,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support DateTime math
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('dateTime("2023-09-06T09:39:45.496Z")-5', async () => {
@@ -2852,6 +2930,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support DateTime math
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2880,6 +2962,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
   });
@@ -2910,6 +2996,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2939,6 +3029,10 @@ describe("operators", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -2967,6 +3061,10 @@ describe("operators", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
   });

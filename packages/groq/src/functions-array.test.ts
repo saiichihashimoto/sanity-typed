@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
 
@@ -35,7 +37,7 @@ describe("array", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -66,7 +68,7 @@ describe("array", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -98,6 +100,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen infers never, but it's actually ""
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -139,6 +145,10 @@ describe("array", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers string
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it('array::join([{}],",")', async () => {
@@ -177,7 +187,7 @@ describe("array", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -228,6 +238,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers string
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -327,7 +341,7 @@ describe("array", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -356,6 +370,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -405,6 +423,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -498,7 +520,7 @@ describe("array", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -527,6 +549,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -577,6 +603,10 @@ describe("array", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("array::unique([{},{}])", async () => {
@@ -623,6 +653,10 @@ describe("array", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       typeof expectedResult
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 

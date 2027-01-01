@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -23,7 +25,7 @@ describe("string", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]
-      >().toStrictEqual<string>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"][number]>();
     });
 
     it("infers literal string from list", () => {
@@ -48,7 +50,7 @@ describe("string", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]
-      >().toStrictEqual<"bar" | "foo">();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"][number]>();
     });
   });
 
@@ -76,7 +78,7 @@ describe("string", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<string>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers literal string from list", () => {
@@ -103,7 +105,7 @@ describe("string", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<"bar" | "foo">();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
   });
 
@@ -115,9 +117,9 @@ describe("string", () => {
         schema: { types: [defineType({ name: "foo", type: "string" })] },
       });
 
-      expectType<
-        InferSchemaValues<typeof config>["foo"]
-      >().toStrictEqual<string>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers literal string from list", () => {
@@ -138,7 +140,7 @@ describe("string", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toStrictEqual<
-        "bar" | "foo"
+        TypegenSchemaValues<typeof config>["foo"]
       >();
     });
   });

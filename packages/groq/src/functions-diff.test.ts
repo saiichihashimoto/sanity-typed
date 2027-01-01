@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 
 describe("diff", () => {
@@ -39,6 +41,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedAny(foo,bar,(title))", async () => {
@@ -71,6 +77,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -105,6 +115,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedAny(foo,bar,title.description)", async () => {
@@ -137,6 +151,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -171,6 +189,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedAny(foo,bar,title[])", async () => {
@@ -203,6 +225,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -237,6 +263,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedAny(foo,bar,title.(description))", async () => {
@@ -269,6 +299,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -309,6 +343,10 @@ describe("diff", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     }
   );
 
@@ -343,6 +381,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedOnly(foo,bar,(title))", async () => {
@@ -375,6 +417,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -409,6 +455,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedOnly(foo,bar,title.description)", async () => {
@@ -441,6 +491,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -475,6 +529,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedOnly(foo,bar,title[])", async () => {
@@ -507,6 +565,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -541,6 +603,10 @@ describe("diff", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support diff functions
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("diff::changedOnly(foo,bar,title.(description))", async () => {
@@ -573,6 +639,10 @@ describe("diff", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -612,6 +682,10 @@ describe("diff", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
       >();
     }
   );

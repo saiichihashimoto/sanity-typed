@@ -121,6 +121,7 @@
           "words": [
             "datetime",
             "exif",
+            "fieldsets",
             "geopoint",
             "groq",
             "hotspot",

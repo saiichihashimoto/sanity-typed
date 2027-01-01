@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -23,7 +25,7 @@ describe("date", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]
-      >().toStrictEqual<string>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"][number]>();
     });
   });
 
@@ -51,7 +53,7 @@ describe("date", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<string>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
   });
 
@@ -63,9 +65,9 @@ describe("date", () => {
         schema: { types: [defineType({ name: "foo", type: "date" })] },
       });
 
-      expectType<
-        InferSchemaValues<typeof config>["foo"]
-      >().toStrictEqual<string>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

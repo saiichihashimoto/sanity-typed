@@ -1,7 +1,7 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
-import type { decorator } from "@portabletext-typed/types";
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
 
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
@@ -44,36 +44,8 @@ describe("specific issues", () => {
       },
     });
 
-    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-      _type: "foo";
-      bar?: {
-        _key: string;
-        _type: "baz";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: { _key: string; _type: "qux"; quux?: string }[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }[];
-    }>();
+    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+      TypegenSchemaValues<typeof config>["foo"]
+    >();
   });
 });

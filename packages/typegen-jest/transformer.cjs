@@ -115,6 +115,30 @@ const evaluate = (references, sourceFile) => {
   return module.exports.default;
 };
 
+/** Every type in `config`, including its plugins' */
+const getTypes = ({ plugins = [], schema: { types = [] } = {} }) => [
+  ...plugins.flatMap(getTypes),
+  ...types,
+];
+
+/** sanity leaves invalid types out of the schema without saying so, we'd rather know */
+const createValidSchema = (types) => {
+  const { createSchema } = require("sanity");
+
+  const schema = createSchema({ name: "default", types });
+
+  const errors = schema._validation
+    .flatMap(({ problems }) => problems)
+    .filter(({ severity }) => severity === "error")
+    .map(({ message }) => message);
+
+  if (errors.length) {
+    throw new Error(`Invalid schema: ${errors.join(" ")}`);
+  }
+
+  return schema;
+};
+
 /**
  * Runs the same functions `sanity schema extract` and `sanity typegen generate` run.
  *
@@ -124,18 +148,10 @@ const generate = ({ config, query }) => {
   const { TypeGenerator } = require("@sanity/codegen");
   const { extractSchema } = require("@sanity/schema/_internal");
   const { parse, typeEvaluate } = require("groq-js");
-  const { createSchema } = require("sanity");
-
-  if (config && !Array.isArray(config.schema?.types)) {
-    throw new Error("only configs with a `schema.types` array are supported");
-  }
-
-  const schema = !config
+  const types = config && getTypes(config);
+  const schema = !types
     ? []
-    : extractSchema(
-        createSchema({ name: "default", types: config.schema.types }),
-        { enforceRequiredFields: true }
-      );
+    : extractSchema(createValidSchema(types), { enforceRequiredFields: true });
 
   const generator = new TypeGenerator(schema);
   // Without any schema, this generates invalid typescript
@@ -161,6 +177,28 @@ const generate = ({ config, query }) => {
         ].join("\n");
 
   return `${schemaTypes}\n${result}`;
+};
+
+/** Nothing equals a failure, so the test fails (or needs a `@ts-expect-error`) with the reason in it */
+const generateOrFail = (values, key) => {
+  try {
+    return generate(values);
+  } catch (error) {
+    const failure = `{ [typegenFailed]: ${JSON.stringify(error.message)} }`;
+
+    return `export type TypegenResult = ${key ? `{ ${key}${failure} }` : failure};`;
+  }
+};
+
+/** typegen doesn't have a type for invalid queries. Ours is `never`. */
+const isValidQuery = (query) => {
+  try {
+    require("groq-js").parse(query);
+
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const findReferences = (sourceFile) => {
@@ -221,11 +259,15 @@ const addTypegen = (source, sourcePath) => {
   const namespaces = references.map(({ node }, index) => {
     const [first, second] = values[index];
 
-    return `declare namespace Typegen${index} {\n${generate(
-      node.typeName.text === "TypegenSchemaValues"
-        ? { config: first }
-        : { config: second, query: first }
-    )}\n}`;
+    const isSchema = node.typeName.text === "TypegenSchemaValues";
+
+    return `declare namespace Typegen${index} {\n${
+      isSchema
+        ? generateOrFail({ config: first }, "[name: string]: ")
+        : isValidQuery(first)
+          ? generateOrFail({ config: second, query: first })
+          : "export type TypegenResult = never;"
+    }\n}`;
   });
 
   // Backwards, so earlier positions stay correct. Everything generated goes at the end, so line numbers do too.
@@ -240,10 +282,20 @@ const addTypegen = (source, sourcePath) => {
     ].join("");
   }, source);
 
+  // Both of us note what a reference refers to, but with different symbols. We use ours, so they're comparable.
+  const generated = namespaces
+    .join("\n")
+    .replaceAll("[internalGroqTypeReferenceTo]?:", "[typegenReferenced]:");
+
   return [
     swapped,
-    "declare const internalGroqTypeReferenceTo: unique symbol;",
-    ...namespaces,
+    ...(generated.includes("typegenReferenced")
+      ? [
+          'import type { referenced as typegenReferenced } from "@sanity-typed/types/src/internal";',
+        ]
+      : []),
+    "declare const typegenFailed: unique symbol;",
+    generated,
   ].join("\n");
 };
 

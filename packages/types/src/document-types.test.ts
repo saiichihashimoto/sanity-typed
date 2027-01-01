@@ -2,6 +2,8 @@ import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 import type { GeopointValue } from "sanity";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineConfig, defineField, defineType } from ".";
 import type { DocumentValues, InferSchemaValues } from ".";
 
@@ -156,6 +158,10 @@ describe("type DocumentValues", () => {
           title?: string;
           url: string;
         }
+    >();
+    expectType<DocumentValues<InferSchemaValues<typeof config>>>().toEqual<
+      // @ts-expect-error -- TODO typegen makes every asset field optional, but we don't have altText or uploadId
+      DocumentValues<TypegenSchemaValues<typeof config>>
     >();
   });
 });

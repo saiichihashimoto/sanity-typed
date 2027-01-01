@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -35,6 +37,10 @@ describe("validation", () => {
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
         { _key: string; bar?: boolean }[]
       >();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen ignores warning(), so it thinks the field is required
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("removes required() with optional()", () => {
@@ -64,7 +70,7 @@ describe("validation", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        { _key: string; bar?: boolean }[]
+        TypegenSchemaValues<typeof config>["foo"]
       >();
     });
 
@@ -95,7 +101,7 @@ describe("validation", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        { _key: string; bar: boolean }[]
+        TypegenSchemaValues<typeof config>["foo"]
       >();
     });
 
@@ -129,7 +135,7 @@ describe("validation", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        { _key: string; bar: boolean }[]
+        TypegenSchemaValues<typeof config>["foo"]
       >();
     });
   });

@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineConfig, defineField, definePlugin, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -28,17 +30,12 @@ describe("<alias>", () => {
         },
       });
 
-      expectType<
-        InferSchemaValues<typeof config>["bar"]
-      >().toStrictEqual<string>();
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: string;
-      }>();
+      expectType<InferSchemaValues<typeof config>["bar"]>().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers non-primitive type value", () => {
@@ -73,18 +70,12 @@ describe("<alias>", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["bar"]>().toEqual<{
-        _type: "bar";
-        baz: boolean;
-      }>();
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: { _type: "bar"; baz: boolean };
-      }>();
+      expectType<InferSchemaValues<typeof config>["bar"]>().toEqual<
+        TypegenSchemaValues<typeof config>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("allows group and fieldset", () => {
@@ -96,6 +87,8 @@ describe("<alias>", () => {
             defineType({
               name: "foo",
               type: "document",
+              groups: [{ name: "test-group" }],
+              fieldsets: [{ name: "test-fieldset" }],
               fields: [
                 defineField({
                   name: "bar",
@@ -111,17 +104,12 @@ describe("<alias>", () => {
         },
       });
 
-      expectType<
-        InferSchemaValues<typeof config>["bar"]
-      >().toStrictEqual<string>();
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: string;
-      }>();
+      expectType<InferSchemaValues<typeof config>["bar"]>().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers cyclical type value", () => {
@@ -233,14 +221,9 @@ describe("<alias>", () => {
         ],
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        pluginValue: { _type: "pluginValue"; baz: boolean };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers plugin's plugin type value", () => {
@@ -302,6 +285,10 @@ describe("<alias>", () => {
         _updatedAt: string;
         pluginValue: { _type: "pluginValue"; baz: boolean };
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen can't find a plugin's plugin's type
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 
@@ -321,17 +308,12 @@ describe("<alias>", () => {
         },
       })();
 
-      expectType<
-        InferSchemaValues<typeof plugin>["bar"]
-      >().toStrictEqual<string>();
-      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar?: string;
-      }>();
+      expectType<InferSchemaValues<typeof plugin>["bar"]>().toStrictEqual<
+        TypegenSchemaValues<typeof plugin>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof plugin>["foo"]
+      >();
     });
 
     it("infers non-primitive type value", () => {
@@ -365,18 +347,12 @@ describe("<alias>", () => {
         },
       })();
 
-      expectType<InferSchemaValues<typeof plugin>["bar"]>().toEqual<{
-        _type: "bar";
-        baz: boolean;
-      }>();
-      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar: { _type: "bar"; baz: boolean };
-      }>();
+      expectType<InferSchemaValues<typeof plugin>["bar"]>().toEqual<
+        TypegenSchemaValues<typeof plugin>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof plugin>["foo"]
+      >();
     });
 
     it("allows group and fieldset", () => {
@@ -387,6 +363,8 @@ describe("<alias>", () => {
             defineType({
               name: "foo",
               type: "document",
+              groups: [{ name: "test-group" }],
+              fieldsets: [{ name: "test-fieldset" }],
               fields: [
                 defineField({
                   name: "bar",
@@ -401,17 +379,12 @@ describe("<alias>", () => {
         },
       })();
 
-      expectType<
-        InferSchemaValues<typeof plugin>["bar"]
-      >().toStrictEqual<string>();
-      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        bar?: string;
-      }>();
+      expectType<InferSchemaValues<typeof plugin>["bar"]>().toStrictEqual<
+        TypegenSchemaValues<typeof plugin>["bar"]
+      >();
+      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof plugin>["foo"]
+      >();
     });
 
     it("infers cyclical type value", () => {
@@ -522,14 +495,9 @@ describe("<alias>", () => {
         ],
       })();
 
-      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<{
-        _createdAt: string;
-        _id: string;
-        _rev: string;
-        _type: "foo";
-        _updatedAt: string;
-        pluginValue: { _type: "pluginValue"; baz: boolean };
-      }>();
+      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof plugin>["foo"]
+      >();
     });
 
     it("infers plugin's plugin type value", () => {
@@ -590,6 +558,10 @@ describe("<alias>", () => {
         _updatedAt: string;
         pluginValue: { _type: "pluginValue"; baz: boolean };
       }>();
+      expectType<InferSchemaValues<typeof plugin>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen can't find a plugin's plugin's type
+        TypegenSchemaValues<typeof plugin>["foo"]
+      >();
     });
   });
 });

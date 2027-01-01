@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqPipeFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
 import { repeat } from "./test-utils";
@@ -38,6 +40,10 @@ describe("pipe functions", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen infers false, but it's actually null
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -201,6 +207,10 @@ describe("pipe functions", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("*|global::order(name)", async () => {
@@ -279,6 +289,10 @@ describe("pipe functions", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers false, but it's actually null
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -372,7 +386,9 @@ describe("pipe functions", () => {
     // TODO
     // expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*|score(foo>1,boost(foo>2,5))", async () => {

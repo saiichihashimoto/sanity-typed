@@ -8,6 +8,8 @@ import {
   defineType as defineTypeNative,
 } from "sanity";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import {
   castFromTyped,
   castToTyped,
@@ -118,9 +120,9 @@ describe("interoperability", () => {
         },
       });
 
-      expectType<
-        InferSchemaValues<typeof config1>["foo"]
-      >().toStrictEqual<boolean>();
+      expectType<InferSchemaValues<typeof config1>["foo"]>().toStrictEqual<
+        TypegenSchemaValues<typeof config1>["foo"]
+      >();
 
       const config2 = defineConfig({
         dataset: "dataset",
@@ -219,7 +221,7 @@ describe("interoperability", () => {
 
       expectType<
         InferSchemaValues<typeof config1>["foo"][number]
-      >().toStrictEqual<boolean>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config1>["foo"][number]>();
 
       const config2 = defineConfig({
         dataset: "dataset",

@@ -1,8 +1,10 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
-import type { InferSchemaValues, ReferenceValue } from ".";
+import type { InferSchemaValues } from ".";
 import type { referenced } from "./internal";
 
 describe("reference", () => {
@@ -13,6 +15,11 @@ describe("reference", () => {
       projectId: "projectId",
       schema: {
         types: [
+          defineType({
+            name: "project",
+            type: "document",
+            fields: [defineField({ name: "baz", type: "boolean" })],
+          }),
           defineType({
             title: "Project slider",
             name: "section.projectSlider",
@@ -39,11 +46,7 @@ describe("reference", () => {
 
     expectType<
       InferSchemaValues<typeof config>["section.projectSlider"]
-    >().toEqual<{
-      _type: "section.projectSlider";
-      projects?: (ReferenceValue<"project"> & { _key: string })[];
-      title?: string;
-    }>();
+    >().toEqual<TypegenSchemaValues<typeof config>["section.projectSlider"]>();
   });
 
   describe("defineArrayMember", () => {
@@ -53,6 +56,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -67,12 +75,9 @@ describe("reference", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _ref: string;
-        _type: "reference";
-        [referenced]: "other";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers ReferenceValue from readonly list", () => {
@@ -81,6 +86,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -95,12 +105,9 @@ describe("reference", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _ref: string;
-        _type: "reference";
-        [referenced]: "other";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -109,6 +116,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -127,6 +139,12 @@ describe("reference", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["foo"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("adds weak fields", () => {
@@ -135,6 +153,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -165,6 +188,10 @@ describe("reference", () => {
         _weak?: true;
         [referenced]: "other";
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _strengthenOnPublish
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -175,6 +202,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "object",
@@ -193,11 +225,7 @@ describe("reference", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _ref: string;
-        _type: "reference";
-        [referenced]: "other";
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers ReferenceValue from readonly list", () => {
@@ -206,6 +234,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "object",
@@ -224,11 +257,7 @@ describe("reference", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _ref: string;
-        _type: "reference";
-        [referenced]: "other";
-      }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("adds weak fields", () => {
@@ -237,6 +266,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "object",
@@ -270,6 +304,12 @@ describe("reference", () => {
         _weak?: true;
         [referenced]: "other";
       }>();
+      expectType<
+        InferSchemaValues<typeof config>["foo"]["bar"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _strengthenOnPublish
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -280,6 +320,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "reference",
@@ -294,6 +339,10 @@ describe("reference", () => {
         _type: "foo";
         [referenced]: "other";
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers ReferenceValue from readonly list", () => {
@@ -302,6 +351,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "reference",
@@ -316,6 +370,10 @@ describe("reference", () => {
         _type: "foo";
         [referenced]: "other";
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -324,6 +382,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "reference",
@@ -341,6 +404,12 @@ describe("reference", () => {
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["bar"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("adds weak fields", () => {
@@ -349,6 +418,11 @@ describe("reference", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "other",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "reference",
@@ -373,6 +447,10 @@ describe("reference", () => {
         _weak?: true;
         [referenced]: "other";
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't have _strengthenOnPublish
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

@@ -5,6 +5,7 @@ import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
 import type { PortableTextBlock } from "@portabletext-typed/types";
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
 
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
@@ -36,6 +37,10 @@ describe("portable text extension", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen can't parse extensions
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -234,6 +239,10 @@ describe("portable text extension", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers string, but it's actually null
+      TypegenQueryResult<typeof query>
     >();
   });
 
