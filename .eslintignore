@@ -2,4 +2,3 @@
 .sanity
 .turbo
 dist
-**/*.generated.ts

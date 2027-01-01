@@ -4,6 +4,8 @@ import { DateTime, Path, evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type {
   ScopeFromPartialContext,
@@ -282,7 +284,7 @@ describe("global", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 

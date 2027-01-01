@@ -8,6 +8,12 @@ const config: Config = {
   testMatch: ["**/?(*.)+(spec|test).[jt]s?(x)"],
   verbose: true,
   modulePaths: ["."],
+  // Transform ESM-only deps so Jest (CJS) can load them
+  transformIgnorePatterns: ["/node_modules/(?!(@portabletext|@sanity|react)/)"],
+  transform: {
+    "^.+\\.(ts|tsx)$": "@sanity-typed/typegen-jest",
+    "^.+\\.(js|jsx)$": "babel-jest",
+  },
   moduleNameMapper: {
     "^@portabletext-typed/([^/]+)/src/(.*)$":
       "<rootDir>/../../packages/$1/src/$2",

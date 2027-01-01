@@ -10,7 +10,10 @@ const config: Config = {
   modulePaths: ["."],
   // Transform ESM-only deps so Jest (CJS) can load them
   transformIgnorePatterns: ["/node_modules/(?!(@portabletext|@sanity|react)/)"],
-  transform: { "^.+\\.(ts|tsx)$": "ts-jest", "^.+\\.(js|jsx)$": "babel-jest" },
+  transform: {
+    "^.+\\.(ts|tsx)$": "@sanity-typed/typegen-jest",
+    "^.+\\.(js|jsx)$": "babel-jest",
+  },
   moduleNameMapper: {
     "^@portabletext-typed/([^/]+)/src/(.*)$":
       "<rootDir>/../../packages/$1/src/$2",
