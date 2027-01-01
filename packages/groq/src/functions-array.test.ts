@@ -279,6 +279,18 @@ describe("array", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers string
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it('array::join($param,",") (with {})', async () => {
@@ -315,6 +327,18 @@ describe("array", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers string | null
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("array::compact(false)", async () => {
@@ -461,6 +485,18 @@ describe("array", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("array::compact($param) (only null)", async () => {
@@ -494,6 +530,18 @@ describe("array", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers null[], but compact removes null
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("array::unique(false)", async () => {
@@ -691,5 +739,17 @@ describe("array", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 });

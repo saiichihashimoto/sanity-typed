@@ -81,6 +81,18 @@ describe("pipe functions", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     it("*|order(name asc)", async () => {
@@ -119,6 +131,18 @@ describe("pipe functions", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     it("*|order(name desc)", async () => {
@@ -157,6 +181,18 @@ describe("pipe functions", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     it("[1,2,3]|order(name)", async () => {
@@ -247,6 +283,18 @@ describe("pipe functions", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     it("order() with many arguments", () => {
@@ -334,6 +382,18 @@ describe("pipe functions", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't know score removes primitives
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("*|score(foo>1) (objects)", async () => {
@@ -377,6 +437,18 @@ describe("pipe functions", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toEqual<
+      // @ts-expect-error -- TODO typegen doesn't have _score
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("boost(foo>2,5)", async () => {
@@ -454,6 +526,18 @@ describe("pipe functions", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toEqual<
+      // @ts-expect-error -- TODO typegen doesn't have _score
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("*|global::score(foo>1)", async () => {
@@ -497,5 +581,17 @@ describe("pipe functions", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toEqual<
+      // @ts-expect-error -- TODO typegen doesn't have _score
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 });

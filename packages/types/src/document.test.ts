@@ -42,7 +42,7 @@ describe("document", () => {
         tar?: number;
       }>();
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -118,7 +118,7 @@ describe("document", () => {
         bar: boolean;
       }>();
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -166,7 +166,7 @@ describe("document", () => {
         bar: { tar: number };
       }>();
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -212,7 +212,7 @@ describe("document", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
       >().toStrictEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"]["bar"]
       >();
     });
@@ -258,7 +258,7 @@ describe("document", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
       >().toStrictEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"]["bar"]
       >();
     });
@@ -311,7 +311,7 @@ describe("document", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
       >().toStrictEqual<
-        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev
+        // @ts-expect-error -- TODO typegen doesn't have _type, but we shouldn't have _id, _createdAt, _updatedAt, or _rev https://github.com/saiichihashimoto/sanity-typed/issues/1002
         TypegenSchemaValues<typeof config>["foo"]["bar"]
       >();
     });

@@ -54,6 +54,7 @@ describe("image", () => {
     });
 
     expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+      // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
       TypegenSchemaValues<typeof config>["foo"]
     >();
   });
@@ -75,6 +76,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -122,6 +124,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -150,6 +153,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -181,6 +185,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -219,6 +224,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -248,7 +254,10 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("adds hotspot fields", () => {
@@ -275,7 +284,10 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers ImageValue with fields", () => {
@@ -305,7 +317,10 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -338,7 +353,10 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -378,7 +396,10 @@ describe("image", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -391,6 +412,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -434,6 +456,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -457,6 +480,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -483,6 +507,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -516,6 +541,7 @@ describe("image", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });

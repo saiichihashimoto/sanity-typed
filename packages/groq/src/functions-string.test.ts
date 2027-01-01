@@ -184,6 +184,18 @@ describe("string", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it('string::split("this is a string",$param)', async () => {
@@ -220,6 +232,18 @@ describe("string", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it('string::startsWith("A String","A Str")', async () => {

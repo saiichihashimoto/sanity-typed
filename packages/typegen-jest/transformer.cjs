@@ -1,5 +1,5 @@
 /**
- * ts-jest, except `TypegenSchemaValues<typeof config>` and `TypegenQueryResult<typeof query, typeof config>`
+ * ts-jest, except `TypegenSchemaValues<typeof config>` and `TypegenQueryResult<typeof query, Scope>`
  * become whatever sanity's typegen generates for them.
  *
  * Before ts-jest type checks a test file, we:
@@ -14,6 +14,12 @@ const path = require("node:path");
 
 const { createTransformer } = require("ts-jest").default;
 const ts = require("typescript");
+
+const {
+  getScopes,
+  parseWithScope,
+  typeEvaluateWithScope,
+} = require("./scope.cjs");
 
 const TYPE_NAMES = ["TypegenSchemaValues", "TypegenQueryResult"];
 
@@ -144,7 +150,7 @@ const createValidSchema = (types) => {
  *
  * These are internal to sanity, so this is the only function that should know about them.
  */
-const generate = ({ config, query }) => {
+const generate = ({ config, query, scope }) => {
   const { TypeGenerator } = require("@sanity/codegen");
   const { extractSchema } = require("@sanity/schema/_internal");
   const { parse, typeEvaluate } = require("groq-js");
@@ -161,7 +167,9 @@ const generate = ({ config, query }) => {
     query !== undefined
       ? generator.generateTypeNodeTypes(
           "TypegenResult",
-          typeEvaluate(parse(query), schema)
+          scope
+            ? typeEvaluateWithScope(query, scope)
+            : typeEvaluate(parse(query), schema)
         )
       : [
           "export type TypegenResult = {",
@@ -179,10 +187,34 @@ const generate = ({ config, query }) => {
   return `${schemaTypes}\n${result}`;
 };
 
+/** typegen can generate the same key more than once (ie `{ 1: "a", 2: "b" }`), which isn't valid typescript */
+const assertNoDuplicates = (generated) => {
+  const visit = (node) => {
+    if (ts.isTypeLiteralNode(node)) {
+      const names = node.members.map(({ name }) => name?.getText());
+      const duplicate = names.find(
+        (name, index) => name !== undefined && names.indexOf(name) !== index
+      );
+
+      if (duplicate !== undefined) {
+        throw new Error(`typegen generated duplicate keys: ${duplicate}`);
+      }
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  visit(
+    ts.createSourceFile("typegen.ts", generated, ts.ScriptTarget.Latest, true)
+  );
+
+  return generated;
+};
+
 /** Nothing equals a failure, so the test fails (or needs a `@ts-expect-error`) with the reason in it */
 const generateOrFail = (values, key) => {
   try {
-    return generate(values);
+    return assertNoDuplicates(generate(values));
   } catch (error) {
     const failure = `{ [typegenFailed]: ${JSON.stringify(error.message)} }`;
 
@@ -191,9 +223,13 @@ const generateOrFail = (values, key) => {
 };
 
 /** typegen doesn't have a type for invalid queries. Ours is `never`. */
-const isValidQuery = (query) => {
+const isValidQuery = (query, scope) => {
   try {
-    require("groq-js").parse(query);
+    if (scope) {
+      parseWithScope(query, scope);
+    } else {
+      require("groq-js").parse(query);
+    }
 
     return true;
   } catch {
@@ -210,7 +246,9 @@ const findReferences = (sourceFile) => {
       && ts.isIdentifier(node.typeName)
       && TYPE_NAMES.includes(node.typeName.text)
     ) {
-      const declarations = (node.typeArguments ?? []).map((argument) => {
+      const [value, scope] = node.typeArguments ?? [];
+
+      const declarations = [value].map((argument) => {
         const declaration =
           ts.isTypeQueryNode(argument) && ts.isIdentifier(argument.exprName)
             ? findDeclaration(argument.exprName.text, node)
@@ -229,7 +267,7 @@ const findReferences = (sourceFile) => {
         return declaration;
       });
 
-      references.push({ declarations, node });
+      references.push({ declarations, node, scope });
     }
 
     ts.forEachChild(node, visit);
@@ -256,16 +294,27 @@ const addTypegen = (source, sourcePath) => {
 
   const values = evaluate(references, sourceFile);
 
-  const namespaces = references.map(({ node }, index) => {
-    const [first, second] = values[index];
+  const scoped = references.filter(({ scope }) => scope);
+  const scopes = !scoped.length
+    ? []
+    : getScopes(
+        source,
+        sourcePath,
+        scoped.map(({ scope }) => scope.getStart(sourceFile))
+      );
+
+  const namespaces = references.map((reference, index) => {
+    const { node } = reference;
+    const [value] = values[index];
+    const scope = scopes[scoped.indexOf(reference)];
 
     const isSchema = node.typeName.text === "TypegenSchemaValues";
 
     return `declare namespace Typegen${index} {\n${
       isSchema
-        ? generateOrFail({ config: first }, "[name: string]: ")
-        : isValidQuery(first)
-          ? generateOrFail({ config: second, query: first })
+        ? generateOrFail({ config: value }, "[name: string]: ")
+        : isValidQuery(value, scope)
+          ? generateOrFail({ query: value, scope })
           : "export type TypegenResult = never;"
     }\n}`;
   });
@@ -302,6 +351,7 @@ const addTypegen = (source, sourcePath) => {
 // jest caches by this, so upgrading typegen has to change it
 const typegenVersion = [
   readFileSync(__filename, "utf8"),
+  readFileSync(require.resolve("./scope.cjs"), "utf8"),
   ...["@sanity/codegen", "@sanity/schema", "groq-js", "sanity"].map(
     (name) =>
       JSON.parse(

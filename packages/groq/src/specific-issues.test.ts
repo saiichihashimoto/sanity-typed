@@ -3,6 +3,7 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
 import type { ReferenceValue } from "@sanity-typed/types";
 
 import type { ExecuteQuery, Parse } from ".";
@@ -92,6 +93,24 @@ describe("specific issues", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          params: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          params: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   describe("#333", () => {
@@ -130,7 +149,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -143,7 +162,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -156,7 +175,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        Foo[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -172,7 +191,7 @@ describe("specific issues", () => {
         { _type: "bar", name: "b" },
       ]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -185,7 +204,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -198,7 +217,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        Foo[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -211,7 +230,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ isA: true }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        { isA: boolean }[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -224,7 +243,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ value: 1 }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        { value: 1 | 2 }[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -237,7 +256,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -250,7 +269,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -263,7 +282,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -276,7 +295,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        (Bar | Foo)[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -289,7 +308,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        Foo[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -302,7 +321,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "bar", name: "b" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        Bar[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
 
@@ -315,7 +334,7 @@ describe("specific issues", () => {
 
       expect(result).toStrictEqual([{ _type: "foo", name: "a" }]);
       expectType<ExecuteQuery<typeof query, TestScope>>().toStrictEqual<
-        Foo[]
+        TypegenQueryResult<typeof query, TestScope>
       >();
     });
   });
@@ -366,7 +385,12 @@ describe("specific issues", () => {
           typeof query,
           ScopeFromPartialContext<{ dataset: typeof dataset }>
         >
-      >().toStrictEqual<typeof expectedResult>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: typeof dataset }>
+        >
+      >();
     });
 
     it("dereferences an attribute of an element", async () => {
@@ -386,7 +410,12 @@ describe("specific issues", () => {
           typeof query,
           ScopeFromPartialContext<{ dataset: typeof dataset }>
         >
-      >().toStrictEqual<typeof expectedResult>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: typeof dataset }>
+        >
+      >();
     });
   });
 });

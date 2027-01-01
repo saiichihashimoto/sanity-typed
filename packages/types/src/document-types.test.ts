@@ -160,7 +160,7 @@ describe("type DocumentValues", () => {
         }
     >();
     expectType<DocumentValues<InferSchemaValues<typeof config>>>().toEqual<
-      // @ts-expect-error -- TODO typegen makes every asset field optional, but we don't have altText or uploadId
+      // @ts-expect-error -- TODO typegen makes every asset field optional, but we don't have altText or uploadId https://github.com/saiichihashimoto/sanity-typed/issues/1003
       DocumentValues<TypegenSchemaValues<typeof config>>
     >();
   });

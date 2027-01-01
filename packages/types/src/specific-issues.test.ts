@@ -45,6 +45,7 @@ describe("specific issues", () => {
     });
 
     expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+      // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
       TypegenSchemaValues<typeof config>["foo"]
     >();
   });

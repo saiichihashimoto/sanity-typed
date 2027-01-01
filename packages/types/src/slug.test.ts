@@ -24,6 +24,7 @@ describe("slug", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1000
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -79,7 +80,10 @@ describe("slug", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1000
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -96,7 +100,7 @@ describe("slug", () => {
         current: string;
       }>();
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        // @ts-expect-error -- TODO typegen ignores the type's name, but we don't have source
+        // @ts-expect-error -- TODO typegen ignores the type's name, but we don't have source https://github.com/saiichihashimoto/sanity-typed/issues/1000
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });

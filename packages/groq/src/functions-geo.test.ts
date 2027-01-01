@@ -85,6 +85,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with Point)", async () => {
@@ -119,6 +132,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with MultiPoint)", async () => {
@@ -153,6 +179,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with LineString)", async () => {
@@ -187,6 +226,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with MultiLineString)", async () => {
@@ -221,6 +273,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with Polygon)", async () => {
@@ -255,6 +320,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with MultiPolygon)", async () => {
@@ -289,6 +367,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo($param) (with GeometryCollection)", async () => {
@@ -323,6 +414,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("global::geo($param) (with GeometryCollection)", async () => {
@@ -357,6 +461,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo::contains($param1,$param2)", async () => {
@@ -394,6 +511,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo::intersects($param1,$param2)", async () => {
@@ -431,6 +561,19 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("geo::distance($param1,$param2)", async () => {
@@ -468,5 +611,18 @@ describe("geojson", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 });

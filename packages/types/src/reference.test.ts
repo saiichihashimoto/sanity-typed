@@ -46,7 +46,10 @@ describe("reference", () => {
 
     expectType<
       InferSchemaValues<typeof config>["section.projectSlider"]
-    >().toEqual<TypegenSchemaValues<typeof config>["section.projectSlider"]>();
+    >().toEqual<
+      // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/999
+      TypegenSchemaValues<typeof config>["section.projectSlider"]
+    >();
   });
 
   describe("defineArrayMember", () => {
@@ -76,6 +79,7 @@ describe("reference", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/999
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -106,6 +110,7 @@ describe("reference", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/999
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -225,7 +230,10 @@ describe("reference", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/999
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers ReferenceValue from readonly list", () => {
@@ -257,7 +265,10 @@ describe("reference", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/999
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("adds weak fields", () => {
@@ -340,7 +351,7 @@ describe("reference", () => {
         [referenced]: "other";
       }>();
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak
+        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak https://github.com/saiichihashimoto/sanity-typed/issues/999
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -371,7 +382,7 @@ describe("reference", () => {
         [referenced]: "other";
       }>();
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak
+        // @ts-expect-error -- TODO typegen ignores the type's name and what it refers to, but we don't have _weak https://github.com/saiichihashimoto/sanity-typed/issues/999
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });

@@ -737,7 +737,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("{foo,}", async () => {
@@ -773,7 +778,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("{foo,baz}", async () => {
@@ -814,7 +824,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it('{...{"foo":"bar"}}', async () => {
@@ -974,7 +989,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("{...,}", async () => {
@@ -1004,7 +1024,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it('{...,"baz":"qux"}', async () => {
@@ -1041,7 +1066,12 @@ describe("data types", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("array with many elements", () => {

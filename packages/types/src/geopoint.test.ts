@@ -24,6 +24,7 @@ describe("geopoint", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1001
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -79,7 +80,10 @@ describe("geopoint", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1001
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -98,7 +102,7 @@ describe("geopoint", () => {
         lng: number;
       }>();
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
-        // @ts-expect-error -- TODO typegen ignores the type's name, but our lat and lng should be optional
+        // @ts-expect-error -- TODO typegen ignores the type's name, but our lat and lng should be optional https://github.com/saiichihashimoto/sanity-typed/issues/1001
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });

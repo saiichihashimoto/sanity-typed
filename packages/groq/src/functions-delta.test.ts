@@ -18,7 +18,9 @@ describe("delta", () => {
       // @ts-expect-error -- TODO Parse doesn't care about mode: "delta"
       .toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing("delta::changedAny(title) (without before or after)", async () => {
@@ -48,6 +50,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<never>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny(title)", async () => {
@@ -85,6 +99,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny((title))", async () => {
@@ -122,6 +148,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny((title,description))", async () => {
@@ -159,6 +197,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny(title.description)", async () => {
@@ -196,6 +246,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing('delta::changedAny(title["description"])', async () => {
@@ -233,6 +295,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny(title[])", async () => {
@@ -270,6 +344,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing('delta::changedAny(title[_type=="foo"])', async () => {
@@ -307,6 +393,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedAny(title.(description))", async () => {
@@ -344,6 +442,19 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >();
   });
 
   it.failing(
@@ -386,6 +497,19 @@ describe("delta", () => {
           ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >()
+        // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+        .toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+          >
+        >();
     }
   );
 
@@ -397,7 +521,9 @@ describe("delta", () => {
       // @ts-expect-error -- TODO Parse doesn't care about mode: "delta"
       .toStrictEqual<never>();
 
-    expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it.failing(
@@ -432,6 +558,18 @@ describe("delta", () => {
           ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
         >
       >().toStrictEqual<never>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support delta functions
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >();
     }
   );
 
@@ -470,6 +608,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedOnly((title))", async () => {
@@ -507,6 +657,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedOnly((title,description))", async () => {
@@ -544,6 +706,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedOnly(title.description)", async () => {
@@ -581,6 +755,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing('delta::changedOnly(title["description"])', async () => {
@@ -618,6 +804,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedOnly(title[])", async () => {
@@ -655,6 +853,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing('delta::changedOnly(title[_type=="foo"])', async () => {
@@ -692,6 +902,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it.failing("delta::changedOnly(title.(description))", async () => {
@@ -729,6 +951,19 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >();
   });
 
   it.failing(
@@ -771,6 +1006,19 @@ describe("delta", () => {
           ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+        >
+      >()
+        // @ts-expect-error -- TODO typegen can't parse this https://github.com/sanity-io/groq-js/issues/160
+        .toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+          >
+        >();
     }
   );
 
@@ -837,6 +1085,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("delta::operation() (with create)", async () => {
@@ -870,6 +1130,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("delta::operation() (with delete)", async () => {
@@ -903,6 +1175,18 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("delta::operation() (with update)", async () => {
@@ -939,5 +1223,17 @@ describe("delta", () => {
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't support delta functions
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 });

@@ -14,7 +14,10 @@ export interface TypegenSchemaValues<TConfig> {
 }
 
 /**
- * What sanity's typegen generates for `query`, optionally against `config`'s schema. Mirrors `ExecuteQuery`.
+ * What sanity's typegen generates for `query`. Mirrors `ExecuteQuery`, including its scope.
+ *
+ * typegen can't be given a scope (ie its parameters are always `unknown`), so those run its evaluator ourselves. Also, it
+ * doesn't have tuples, so they're arrays.
  *
  * Only jest knows the actual type (see transformer.cjs), everywhere else this is a placeholder.
  *
@@ -24,4 +27,4 @@ export interface TypegenSchemaValues<TConfig> {
  * >();
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- transformer.cjs uses it
-export type TypegenQueryResult<TQuery, TConfig = never> = any;
+export type TypegenQueryResult<TQuery, TScope = never> = any;

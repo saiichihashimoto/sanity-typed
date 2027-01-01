@@ -24,6 +24,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -74,6 +75,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -105,6 +107,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -143,6 +146,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"][number]
       >();
     });
@@ -172,7 +176,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers FileValue with fields", () => {
@@ -202,7 +209,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -235,7 +245,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -275,7 +288,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -288,6 +304,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -334,6 +351,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -360,6 +378,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });
@@ -394,6 +413,7 @@ describe("file", () => {
       });
 
       expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
         TypegenSchemaValues<typeof config>["foo"]
       >();
     });

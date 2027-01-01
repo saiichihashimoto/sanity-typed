@@ -3,6 +3,8 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type {
   ScopeFromPartialContext,
@@ -31,7 +33,12 @@ describe("simple expressions", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("key", async () => {
@@ -58,7 +65,12 @@ describe("simple expressions", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("*", async () => {
@@ -86,6 +98,18 @@ describe("simple expressions", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("^", async () => {
@@ -109,7 +133,14 @@ describe("simple expressions", () => {
           parent: ScopeFromPartialScope<{ this: "foo" }>;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          parent: ScopeFromPartialScope<{ this: "foo" }>;
+        }>
+      >
+    >();
   });
 
   it("^.^", async () => {
@@ -135,7 +166,16 @@ describe("simple expressions", () => {
           }>;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          parent: ScopeFromPartialScope<{
+            parent: ScopeFromPartialScope<{ this: "foo" }>;
+          }>;
+        }>
+      >
+    >();
   });
 
   it("^.^.^", async () => {
@@ -163,7 +203,18 @@ describe("simple expressions", () => {
           }>;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          parent: ScopeFromPartialScope<{
+            parent: ScopeFromPartialScope<{
+              parent: ScopeFromPartialScope<{ this: "foo" }>;
+            }>;
+          }>;
+        }>
+      >
+    >();
   });
 
   it("$param", async () => {
@@ -190,6 +241,11 @@ describe("simple expressions", () => {
         typeof query,
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 });

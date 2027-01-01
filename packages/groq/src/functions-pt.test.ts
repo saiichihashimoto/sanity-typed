@@ -88,6 +88,19 @@ describe("portable text extension", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("pt($param) (with PortableTextBlock[])", async () => {
@@ -150,6 +163,19 @@ describe("portable text extension", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it.failing("global::pt($param) (with PortableTextBlock[])", async () => {
@@ -212,6 +238,19 @@ describe("portable text extension", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >()
+      // @ts-expect-error -- TODO typegen can't parse extensions
+      .toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+        >
+      >();
   });
 
   it("pt::text(false)", async () => {
@@ -283,7 +322,12 @@ describe("portable text extension", () => {
         typeof query,
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("pt::text($param) (with PortableTextBlock[])", async () => {
@@ -331,6 +375,11 @@ describe("portable text extension", () => {
         typeof query,
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 });

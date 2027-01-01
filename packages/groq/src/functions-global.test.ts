@@ -24,7 +24,7 @@ describe("global", () => {
 
     expectType<ExecuteQuery<typeof query>>()
       // @ts-expect-error -- TODO Parse doesn't care about mode: "delta"
-      .toStrictEqual<never>();
+      .toStrictEqual<TypegenQueryResult<typeof query>>();
   });
 
   it("after() (without after)", async () => {
@@ -47,6 +47,10 @@ describe("global", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    // @ts-expect-error -- TODO typegen doesn't support mode: "delta"
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("after() (with null after)", async () => {
@@ -66,7 +70,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("after()", async () => {
@@ -86,7 +95,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("global::after()", async () => {
@@ -113,7 +127,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("before() (without delta)", async () => {
@@ -126,7 +145,7 @@ describe("global", () => {
 
     expectType<ExecuteQuery<typeof query>>()
       // @ts-expect-error -- TODO Parse doesn't care about mode: "delta"
-      .toStrictEqual<never>();
+      .toStrictEqual<TypegenQueryResult<typeof query>>();
   });
 
   it("before() (without before)", async () => {
@@ -148,6 +167,10 @@ describe("global", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    // @ts-expect-error -- TODO typegen doesn't support mode: "delta"
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -175,7 +198,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("before()", async () => {
@@ -202,7 +230,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("global::before()", async () => {
@@ -229,7 +262,12 @@ describe("global", () => {
         typeof query,
         ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ delta: WritableDeep<typeof delta> }>
+      >
+    >();
   });
 
   it("coalesce()", async () => {
@@ -408,7 +446,12 @@ describe("global", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("global::coalesce(key,2)", async () => {
@@ -441,7 +484,12 @@ describe("global", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("count(5)", async () => {
@@ -679,6 +727,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers DateTime as string
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("global::dateTime($param) (with DateTime)", async () => {
@@ -712,6 +772,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers DateTime as string
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("defined(null)", async () => {
@@ -1286,6 +1358,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen ignores conditions that are only sometimes true
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("select($param1=>1,$param2=>2,$param3=>3,4)", async () => {
@@ -1333,6 +1417,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen ignores conditions that are only sometimes true
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ parameters: WritableDeep<typeof params> }>
+      >
+    >();
   });
 
   it("round(3.14)", async () => {
@@ -1740,6 +1836,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ identity: typeof identity }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ identity: typeof identity }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers unknown
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ identity: typeof identity }>
+      >
+    >();
   });
 
   it("global::identity()", async () => {
@@ -1773,6 +1881,18 @@ describe("global", () => {
         ScopeFromPartialContext<{ identity: typeof identity }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ identity: typeof identity }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers unknown
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ identity: typeof identity }>
+      >
+    >();
   });
 
   it("path('a')", async () => {

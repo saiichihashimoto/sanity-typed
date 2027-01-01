@@ -2539,7 +2539,12 @@ describe("precedence and associativity", () => {
           typeof query,
           ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
         >
-      >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+        >
+      >();
     });
 
     it('foo["bar"].baz', async () => {
@@ -2574,7 +2579,12 @@ describe("precedence and associativity", () => {
           typeof query,
           ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
         >
-      >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+        >
+      >();
     });
 
     it('*[_type=="foo"]|order(name)|{age}', async () => {
@@ -2640,6 +2650,18 @@ describe("precedence and associativity", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     describe("& level 1", () => {
@@ -2684,7 +2706,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2725,7 +2752,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo||bar.value||baz", async () => {
@@ -2764,7 +2796,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2805,7 +2842,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo&&bar.value&&baz", async () => {
@@ -2844,7 +2886,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2886,7 +2933,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo==bar.value==baz", async () => {
@@ -2942,6 +2994,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo+bar.value+baz", async () => {
@@ -2983,6 +3047,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3025,6 +3101,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo*bar.value*baz", async () => {
@@ -3066,6 +3154,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3101,7 +3201,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3144,6 +3249,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo**bar.value**baz", async () => {
@@ -3185,6 +3302,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3220,7 +3349,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("!foo.value", async () => {
@@ -3254,7 +3388,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
   });
