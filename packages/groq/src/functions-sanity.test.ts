@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type { ScopeFromPartialContext } from "./internal";
 
@@ -39,6 +41,18 @@ describe("sanity", () => {
         ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers unknown
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
+      >
+    >();
   });
 
   it("sanity::dataset()", async () => {
@@ -72,5 +86,17 @@ describe("sanity", () => {
         ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers unknown
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ client: WritableDeep<typeof client> }>
+      >
+    >();
   });
 });

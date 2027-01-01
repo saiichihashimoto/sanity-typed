@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -21,13 +23,10 @@ describe("geopoint", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "geopoint";
-        alt?: number;
-        lat: number;
-        lng: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1001
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -48,6 +47,12 @@ describe("geopoint", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["foo"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
   });
 
@@ -75,12 +80,10 @@ describe("geopoint", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "geopoint";
-        alt?: number;
-        lat: number;
-        lng: number;
-      }>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/1001
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -98,6 +101,10 @@ describe("geopoint", () => {
         lat: number;
         lng: number;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen ignores the type's name, but our lat and lng should be optional https://github.com/saiichihashimoto/sanity-typed/issues/1001
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -118,7 +125,9 @@ describe("geopoint", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
   });
 });

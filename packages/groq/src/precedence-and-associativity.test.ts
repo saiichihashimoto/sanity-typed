@@ -4,6 +4,8 @@ import { evaluate, parse } from "groq-js";
 import type { GroqPipeFunction } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 import type {
   ScopeFromPartialContext,
@@ -18,7 +20,9 @@ describe("precedence and associativity", () => {
       expect(() => parse(query)).toThrow("unexpected =>");
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
   });
 
@@ -49,7 +53,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -91,6 +95,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen infers null, but it's actually true
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
   });
@@ -122,7 +130,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -162,7 +170,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -198,7 +206,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -213,7 +221,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true!=false!=true", async () => {
@@ -224,7 +234,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true>false>true", async () => {
@@ -235,7 +247,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true>=false>=true", async () => {
@@ -246,7 +260,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true<false<true", async () => {
@@ -257,7 +273,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true<=false<=true", async () => {
@@ -268,7 +286,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("true in [true,false] in [true,false]", async () => {
@@ -279,7 +299,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it('"something" match "something" match "something"', async () => {
@@ -290,7 +312,9 @@ describe("precedence and associativity", () => {
       );
       expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-      expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     describe("& level 1", () => {
@@ -331,7 +355,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -368,7 +392,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -404,7 +428,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -441,7 +465,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -477,7 +501,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -514,6 +538,10 @@ describe("precedence and associativity", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("3-2-1", async () => {
@@ -545,6 +573,10 @@ describe("precedence and associativity", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -578,6 +610,10 @@ describe("precedence and associativity", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("3-2+1", async () => {
@@ -609,6 +645,10 @@ describe("precedence and associativity", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -650,7 +690,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -688,7 +728,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -723,7 +763,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -761,7 +801,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -796,7 +836,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -837,6 +877,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("1==2+3==4", async () => {
@@ -847,7 +891,9 @@ describe("precedence and associativity", () => {
         );
         expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-        expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
   });
@@ -883,6 +929,10 @@ describe("precedence and associativity", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("6/3/2", async () => {
@@ -914,6 +964,10 @@ describe("precedence and associativity", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -947,6 +1001,10 @@ describe("precedence and associativity", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("3*2/6", async () => {
@@ -979,6 +1037,10 @@ describe("precedence and associativity", () => {
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
       >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
+      >();
     });
 
     it("6/3*2", async () => {
@@ -1010,6 +1072,10 @@ describe("precedence and associativity", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -1051,7 +1117,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1089,7 +1155,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -1124,7 +1190,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1162,7 +1228,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -1197,7 +1263,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1238,6 +1304,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("1==2*3==4", async () => {
@@ -1248,7 +1318,9 @@ describe("precedence and associativity", () => {
         );
         expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-        expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -1288,6 +1360,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("1+2*3+4", async () => {
@@ -1325,6 +1401,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
   });
@@ -1351,7 +1431,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -1383,7 +1463,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1411,7 +1491,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1439,7 +1519,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1468,7 +1548,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1499,6 +1579,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -1527,6 +1611,10 @@ describe("precedence and associativity", () => {
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
+        >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1562,6 +1650,10 @@ describe("precedence and associativity", () => {
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
         WritableDeep<typeof expectedResult>
+      >();
+      expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+        // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -1603,7 +1695,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1641,7 +1733,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -1676,7 +1768,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1714,7 +1806,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -1749,7 +1841,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1790,6 +1882,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer boolean
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("2==3**4==5", async () => {
@@ -1800,7 +1896,9 @@ describe("precedence and associativity", () => {
         );
         expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-        expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -1840,6 +1938,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("2+3**4+5", async () => {
@@ -1876,6 +1978,10 @@ describe("precedence and associativity", () => {
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
+        >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -1916,6 +2022,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
 
       it("2*3**4*5", async () => {
@@ -1953,6 +2063,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -1985,6 +2099,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
   });
@@ -2011,7 +2129,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2036,7 +2154,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2061,7 +2179,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2086,7 +2204,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2118,7 +2236,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -2146,7 +2264,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -2174,7 +2292,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -2203,7 +2321,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -2234,6 +2352,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -2263,6 +2385,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -2288,7 +2414,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
 
@@ -2313,7 +2439,7 @@ describe("precedence and associativity", () => {
 
         expect(result).toStrictEqual(expectedResult);
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-          WritableDeep<typeof expectedResult>
+          TypegenQueryResult<typeof query>
         >();
       });
     });
@@ -2344,6 +2470,10 @@ describe("precedence and associativity", () => {
         expectType<ExecuteQuery<typeof query>>().toStrictEqual<
           WritableDeep<typeof expectedResult>
         >();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
   });
@@ -2373,7 +2503,7 @@ describe("precedence and associativity", () => {
 
       expect(result).toStrictEqual(expectedResult);
       expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-        WritableDeep<typeof expectedResult>
+        TypegenQueryResult<typeof query>
       >();
     });
 
@@ -2409,7 +2539,12 @@ describe("precedence and associativity", () => {
           typeof query,
           ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
         >
-      >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+        >
+      >();
     });
 
     it('foo["bar"].baz', async () => {
@@ -2444,7 +2579,12 @@ describe("precedence and associativity", () => {
           typeof query,
           ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
         >
-      >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      >().toStrictEqual<
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+        >
+      >();
     });
 
     it('*[_type=="foo"]|order(name)|{age}', async () => {
@@ -2510,6 +2650,18 @@ describe("precedence and associativity", () => {
           ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
         >
       >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+      expectType<
+        ExecuteQuery<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't infer tuples
+        TypegenQueryResult<
+          typeof query,
+          ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+        >
+      >();
     });
 
     describe("& level 1", () => {
@@ -2554,7 +2706,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2595,7 +2752,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo||bar.value||baz", async () => {
@@ -2634,7 +2796,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2675,7 +2842,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo&&bar.value&&baz", async () => {
@@ -2714,7 +2886,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2756,7 +2933,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo==bar.value==baz", async () => {
@@ -2767,7 +2949,9 @@ describe("precedence and associativity", () => {
         );
         expectType<Parse<typeof query>>().toStrictEqual<never>();
 
-        expectType<ExecuteQuery<typeof query>>().toStrictEqual<never>();
+        expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+          TypegenQueryResult<typeof query>
+        >();
       });
     });
 
@@ -2810,6 +2994,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo+bar.value+baz", async () => {
@@ -2851,6 +3047,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2893,6 +3101,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo*bar.value*baz", async () => {
@@ -2934,6 +3154,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -2969,7 +3201,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3012,6 +3249,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("foo**bar.value**baz", async () => {
@@ -3053,6 +3302,18 @@ describe("precedence and associativity", () => {
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
         >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        expectType<
+          ExecuteQuery<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >().toStrictEqual<
+          // @ts-expect-error -- TODO typegen evaluates literals, we only infer number
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
 
@@ -3088,7 +3349,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
 
       it("!foo.value", async () => {
@@ -3122,7 +3388,12 @@ describe("precedence and associativity", () => {
             typeof query,
             ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
           >
-        >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+        >().toStrictEqual<
+          TypegenQueryResult<
+            typeof query,
+            ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+          >
+        >();
       });
     });
   });

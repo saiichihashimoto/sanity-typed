@@ -8,6 +8,7 @@ const config: Config = {
   testMatch: ["**/?(*.)+(spec|test).[jt]s?(x)"],
   verbose: true,
   modulePaths: ["."],
+  transform: { "^.+\\.tsx?$": "@sanity-typed/typegen-jest" },
   moduleNameMapper: {
     "^@portabletext-typed/([^/]+)/src/(.*)$":
       "<rootDir>/../../packages/$1/src/$2",

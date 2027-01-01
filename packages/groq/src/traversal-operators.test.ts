@@ -3,6 +3,7 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
 import type { ReferenceValue } from "@sanity-typed/types";
 
 import type { ExecuteQuery, Parse } from ".";
@@ -41,7 +42,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("foo.bar (with optional object)", async () => {
@@ -69,7 +75,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo.bar (with nullable object)", async () => {
@@ -97,7 +108,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo.bar (with union of objects)", async () => {
@@ -127,7 +143,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo.bar.baz", async () => {
@@ -162,7 +183,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it('foo["bar"]', async () => {
@@ -193,7 +219,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it('foo["bar"]["baz"]', async () => {
@@ -228,7 +259,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("*.key", async () => {
@@ -260,6 +296,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it('*["key"]', async () => {
@@ -291,6 +339,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("[true,false][1]", async () => {
@@ -331,6 +391,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers boolean | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*[1]", async () => {
@@ -362,6 +426,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("*[1] (unclear dataset)", async () => {
@@ -392,7 +468,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("[[[5]]][0][0][0]", async () => {
@@ -454,6 +535,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers 5 | null
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,false][0..1]", async () => {
@@ -494,7 +579,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -536,7 +621,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -582,7 +667,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it.failing("false[true]", async () => {
@@ -609,6 +699,10 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers false[], but it's actually false
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -650,6 +744,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("[true,false][false]", async () => {
@@ -689,6 +787,10 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
+    >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -738,6 +840,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*[true]", async () => {
@@ -769,6 +875,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it('*[_type=="foo"]', async () => {
@@ -805,6 +923,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it('*[_type!="bar"][_type!="baz"][_type=="foo"]', async () => {
@@ -863,6 +993,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("[true,false][]", async () => {
@@ -902,6 +1044,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it("*[]", async () => {
@@ -932,6 +1078,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("false[]", async () => {
@@ -955,7 +1113,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -999,7 +1157,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1043,7 +1201,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1078,7 +1236,7 @@ describe("traversal operators", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      WritableDeep<typeof expectedResult>
+      TypegenQueryResult<typeof query>
     >();
   });
 
@@ -1137,6 +1295,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it('[{"key":"value"}]|{key}', async () => {
@@ -1194,6 +1356,10 @@ describe("traversal operators", () => {
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
       WritableDeep<typeof expectedResult>
     >();
+    expectType<ExecuteQuery<typeof query>>().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<typeof query>
+    >();
   });
 
   it('*[_type == "foo"]{name}', async () => {
@@ -1250,6 +1416,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("@[]{name} (with optional name)", async () => {
@@ -1302,6 +1480,18 @@ describe("traversal operators", () => {
         ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: WritableDeep<typeof root> }>
+      >
+    >();
   });
 
   it("foo[] (with optional array)", async () => {
@@ -1328,7 +1518,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo[]{name} (with optional array)", async () => {
@@ -1372,7 +1567,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo{name} (with optional object)", async () => {
@@ -1409,7 +1609,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("foo{name} (with nullable object)", async () => {
@@ -1446,7 +1651,12 @@ describe("traversal operators", () => {
     expect(result).toStrictEqual(expectedResult);
     expectType<
       ExecuteQuery<typeof query, ScopeFromPartialScope<{ this: typeof root }>>
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{ this: typeof root }>
+      >
+    >();
   });
 
   it("$param->", async () => {
@@ -1484,7 +1694,15 @@ describe("traversal operators", () => {
           parameters: WritableDeep<typeof params>;
         }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("foo-> (with optional reference)", async () => {
@@ -1525,7 +1743,17 @@ describe("traversal operators", () => {
           this: typeof root;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >();
   });
 
   it("foo-> (with nullable reference)", async () => {
@@ -1566,7 +1794,17 @@ describe("traversal operators", () => {
           this: typeof root;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >();
   });
 
   it("foo->value (with optional reference)", async () => {
@@ -1604,7 +1842,17 @@ describe("traversal operators", () => {
           this: typeof root;
         }>
       >
-    >().toStrictEqual<typeof expectedResult>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialScope<{
+          context: ScopeFromPartialContext<{
+            dataset: WritableDeep<typeof dataset>;
+          }>["context"];
+          this: typeof root;
+        }>
+      >
+    >();
   });
 
   it("$param->value", async () => {
@@ -1643,7 +1891,15 @@ describe("traversal operators", () => {
           parameters: WritableDeep<typeof params>;
         }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]->", async () => {
@@ -1693,6 +1949,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]->value", async () => {
@@ -1742,6 +2016,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]->{value}", async () => {
@@ -1801,6 +2093,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param-> (weak)", async () => {
@@ -1840,7 +2150,15 @@ describe("traversal operators", () => {
           parameters: WritableDeep<typeof params>;
         }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param->value (weak)", async () => {
@@ -1881,7 +2199,15 @@ describe("traversal operators", () => {
           parameters: WritableDeep<typeof params>;
         }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]-> (weak)", async () => {
@@ -1931,6 +2257,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]->value (weak)", async () => {
@@ -1980,6 +2324,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("$param[]->{value} (weak)", async () => {
@@ -2039,6 +2401,24 @@ describe("traversal operators", () => {
         }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen doesn't infer tuples
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{
+          dataset: WritableDeep<typeof dataset>;
+          parameters: WritableDeep<typeof params>;
+        }>
+      >
+    >();
   });
 
   it("#638 seven projections", async () => {
@@ -2166,6 +2546,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen generates the same key for every numeric key
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("#638 eight projections", async () => {
@@ -2312,6 +2704,18 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
     >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen generates the same key for every numeric key
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("#641 projecting an optional array field", async () => {
@@ -2468,7 +2872,12 @@ describe("traversal operators", () => {
         typeof query,
         ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
       >
-    >().toStrictEqual<WritableDeep<typeof expectedResult>>();
+    >().toStrictEqual<
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: WritableDeep<typeof dataset> }>
+      >
+    >();
   });
 
   it("many attribute accesses", () => {
@@ -2521,5 +2930,17 @@ describe("traversal operators", () => {
         ScopeFromPartialContext<{ dataset: Documents }>
       >
     >().toStrictEqual<60>();
+    expectType<
+      ExecuteQuery<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: Documents }>
+      >
+    >().toStrictEqual<
+      // @ts-expect-error -- TODO typegen infers number
+      TypegenQueryResult<
+        typeof query,
+        ScopeFromPartialContext<{ dataset: Documents }>
+      >
+    >();
   });
 });

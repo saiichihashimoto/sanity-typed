@@ -1,0 +1,26 @@
+{
+  "name": "@sanity-typed/typegen-jest",
+  "version": "0.0.0-development",
+  "private": true,
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/saiichihashimoto"
+  },
+  "license": "MIT",
+  "main": "transformer.cjs",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@sanity/codegen": "3.91.0",
+    "@sanity/schema": "3.91.0",
+    "esbuild": "0.27.3",
+    "groq-js": "1.17.0",
+    "sanity": "3.91.0"
+  },
+  "devDependencies": {
+    "@sanity-typed/tsconfig": "0.0.0-development",
+    "ts-jest": "29.2.5"
+  },
+  "peerDependencies": {
+    "typescript": "5.7.2 || 5.7.3"
+  }
+}

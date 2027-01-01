@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -29,11 +31,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -62,7 +62,9 @@ describe("object", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -91,10 +93,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -130,10 +131,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -165,7 +165,7 @@ describe("object", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{ bar?: boolean; tar?: number }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers required fields", () => {
@@ -198,7 +198,7 @@ describe("object", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{ bar: boolean }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
 
     it("infers nested objects", () => {
@@ -238,7 +238,7 @@ describe("object", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{ bar: { tar: number } }>();
+      >().toStrictEqual<TypegenSchemaValues<typeof config>["foo"]["bar"]>();
     });
   });
 
@@ -261,11 +261,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -294,6 +292,12 @@ describe("object", () => {
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["bar"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen ignores the array member's name
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -317,10 +321,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -351,10 +354,9 @@ describe("object", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

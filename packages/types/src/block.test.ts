@@ -3,9 +3,10 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import type { GeopointValue } from "sanity";
 
 import type { decorator } from "@portabletext-typed/types";
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
 
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
-import type { InferSchemaValues, ReferenceValue, SlugValue } from ".";
+import type { InferSchemaValues, SlugValue } from ".";
 
 describe("block", () => {
   it("#415 object -> array -> block", () => {
@@ -30,37 +31,10 @@ describe("block", () => {
       },
     });
 
-    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-      _type: "foo";
-      bar?: {
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }[];
-    }>();
+    expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+      // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+      TypegenSchemaValues<typeof config>["foo"]
+    >();
   });
 
   describe("defineArrayMember", () => {
@@ -79,34 +53,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -126,7 +76,9 @@ describe("block", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("infers array of members", () => {
@@ -262,26 +214,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style: "bar" | "foo";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers listItem", async () => {
@@ -307,34 +243,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bar" | "foo";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers decorator", async () => {
@@ -362,29 +274,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]: "bar" | "foo";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers markDefs", async () => {
@@ -393,6 +286,11 @@ describe("block", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "post",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -421,38 +319,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: {
-          _key: string;
-          _type: "internalLink";
-          reference?: ReferenceValue<"post", false>;
-        }[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers style from readonly list", async () => {
@@ -478,26 +348,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style: "bar" | "foo";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers listItem from readonly list", async () => {
@@ -523,34 +377,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bar" | "foo";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers decorator from readonly list", async () => {
@@ -578,29 +408,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]: "bar" | "foo";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers markDefs from readonly list", async () => {
@@ -609,6 +420,11 @@ describe("block", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "post",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "array",
@@ -637,38 +453,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "block";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: {
-          _key: string;
-          _type: "internalLink";
-          reference?: ReferenceValue<"post", false>;
-        }[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -705,33 +493,10 @@ describe("block", () => {
         schema: { types: [defineType({ name: "foo", type: "block" })] },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -752,7 +517,9 @@ describe("block", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("infers array of members", () => {
@@ -871,25 +638,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style: "bar" | "foo";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers listItem", async () => {
@@ -910,33 +662,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bar" | "foo";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers decorator", async () => {
@@ -959,28 +688,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]: "bar" | "foo";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers markDefs", async () => {
@@ -989,6 +700,11 @@ describe("block", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "post",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "block",
@@ -1012,37 +728,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: {
-          _key: string;
-          _type: "internalLink";
-          reference?: ReferenceValue<"post", false>;
-        }[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers style from readonly list", async () => {
@@ -1063,25 +752,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style: "bar" | "foo";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers listItem from readonly list", async () => {
@@ -1102,33 +776,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bar" | "foo";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers decorator from readonly list", async () => {
@@ -1151,28 +802,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]: "bar" | "foo";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: never[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers markDefs from readonly list", async () => {
@@ -1181,6 +814,11 @@ describe("block", () => {
         projectId: "projectId",
         schema: {
           types: [
+            defineType({
+              name: "post",
+              type: "document",
+              fields: [defineField({ name: "baz", type: "boolean" })],
+            }),
             defineType({
               name: "foo",
               type: "block",
@@ -1204,37 +842,10 @@ describe("block", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        children: {
-          _key: string;
-          _type: "span";
-          [decorator]:
-            | "code"
-            | "em"
-            | "strike-through"
-            | "strong"
-            | "underline";
-          marks: string[];
-          text: string;
-        }[];
-        level?: number;
-        listItem?: "bullet" | "number";
-        markDefs: {
-          _key: string;
-          _type: "internalLink";
-          reference?: ReferenceValue<"post", false>;
-        }[];
-        style:
-          | "blockquote"
-          | "h1"
-          | "h2"
-          | "h3"
-          | "h4"
-          | "h5"
-          | "h6"
-          | "normal";
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/997
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

@@ -9,6 +9,9 @@ const config: Config = {
   testMatch: ["**/?(*.)+(spec|test).[jt]s?(x)"],
   verbose: true,
   modulePaths: ["."],
+  transform: {
+    "^.+\\.m?tsx?$": ["@sanity-typed/typegen-jest", { useESM: true }],
+  },
   moduleNameMapper: {
     "^lodash/fp$": "<rootDir>/../../jest.lodash-fp.mjs",
     "^@portabletext-typed/([^/]+)/src/(.*)$":

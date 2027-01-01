@@ -3,6 +3,8 @@ import { expectType } from "@saiichihashimoto/test-utils";
 import { evaluate, parse } from "groq-js";
 import type { WritableDeep } from "type-fest";
 
+import type { TypegenQueryResult } from "@sanity-typed/typegen-jest";
+
 import type { ExecuteQuery, Parse } from ".";
 
 describe("compound expressions", () => {
@@ -27,7 +29,7 @@ describe("compound expressions", () => {
 
     expect(result).toStrictEqual(expectedResult);
     expectType<ExecuteQuery<typeof query>>().toStrictEqual<
-      typeof expectedResult
+      TypegenQueryResult<typeof query>
     >();
   });
 });

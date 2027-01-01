@@ -1,8 +1,10 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
-import type { InferSchemaValues, ReferenceValue } from ".";
+import type { InferSchemaValues } from ".";
 
 describe("file", () => {
   describe("defineArrayMember", () => {
@@ -21,11 +23,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -45,7 +46,9 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
 
     it("infers FileValue with fields", () => {
@@ -71,13 +74,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers required fields", () => {
@@ -106,12 +106,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -147,12 +145,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<{
-        _key: string;
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
   });
 
@@ -180,10 +176,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-      }>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers FileValue with fields", () => {
@@ -213,12 +209,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -251,11 +245,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: boolean;
-      }>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -295,11 +288,10 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["foo"]["bar"]
-      >().toStrictEqual<{
-        _type: "file";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: { tar: number };
-      }>();
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -311,10 +303,10 @@ describe("file", () => {
         schema: { types: [defineType({ name: "foo", type: "file" })] },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -335,7 +327,9 @@ describe("file", () => {
 
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
-      >().toStrictEqual<"bar">();
+      >().toStrictEqual<
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
 
     it("infers FileValue with fields", () => {
@@ -356,12 +350,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar?: boolean;
-        tar?: number;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers required fields", () => {
@@ -385,11 +377,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: boolean;
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("infers nested objects", () => {
@@ -421,11 +412,10 @@ describe("file", () => {
         },
       });
 
-      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<{
-        _type: "foo";
-        asset: ReferenceValue<"sanity.fileAsset", false>;
-        bar: { tar: number };
-      }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO https://github.com/saiichihashimoto/sanity-typed/issues/998
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
   });
 });

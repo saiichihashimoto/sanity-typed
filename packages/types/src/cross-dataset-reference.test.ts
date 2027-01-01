@@ -1,6 +1,8 @@
 import { describe, it } from "@jest/globals";
 import { expectType } from "@saiichihashimoto/test-utils";
 
+import type { TypegenSchemaValues } from "@sanity-typed/typegen-jest";
+
 import { defineArrayMember, defineConfig, defineField, defineType } from ".";
 import type { InferSchemaValues } from ".";
 
@@ -19,7 +21,9 @@ describe("crossDatasetReference", () => {
                 defineArrayMember({
                   type: "crossDatasetReference",
                   dataset: "dataset",
-                  to: [],
+                  to: [
+                    { type: "other", preview: { select: { title: "title" } } },
+                  ],
                 }),
               ],
             }),
@@ -35,6 +39,10 @@ describe("crossDatasetReference", () => {
         _type: "crossDatasetReference";
         _weak?: boolean;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"][number]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't support crossDatasetReference
+        TypegenSchemaValues<typeof config>["foo"][number]
+      >();
     });
 
     it("overwrites `_type` with `name`", () => {
@@ -51,7 +59,9 @@ describe("crossDatasetReference", () => {
                   name: "bar",
                   type: "crossDatasetReference",
                   dataset: "dataset",
-                  to: [],
+                  to: [
+                    { type: "other", preview: { select: { title: "title" } } },
+                  ],
                 }),
               ],
             }),
@@ -62,6 +72,12 @@ describe("crossDatasetReference", () => {
       expectType<
         InferSchemaValues<typeof config>["foo"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["foo"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support crossDatasetReference
+        TypegenSchemaValues<typeof config>["foo"][number]["_type"]
+      >();
     });
   });
 
@@ -81,7 +97,9 @@ describe("crossDatasetReference", () => {
                   type: "crossDatasetReference",
                   validation: (Rule) => Rule.required(),
                   dataset: "dataset",
-                  to: [],
+                  to: [
+                    { type: "other", preview: { select: { title: "title" } } },
+                  ],
                 }),
               ],
             }),
@@ -98,6 +116,12 @@ describe("crossDatasetReference", () => {
         _type: "crossDatasetReference";
         _weak?: boolean;
       }>();
+      expectType<
+        InferSchemaValues<typeof config>["foo"]["bar"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support crossDatasetReference
+        TypegenSchemaValues<typeof config>["foo"]["bar"]
+      >();
     });
   });
 
@@ -112,7 +136,7 @@ describe("crossDatasetReference", () => {
               name: "foo",
               type: "crossDatasetReference",
               dataset: "dataset",
-              to: [],
+              to: [{ type: "other", preview: { select: { title: "title" } } }],
             }),
           ],
         },
@@ -125,6 +149,10 @@ describe("crossDatasetReference", () => {
         _type: "foo";
         _weak?: boolean;
       }>();
+      expectType<InferSchemaValues<typeof config>["foo"]>().toEqual<
+        // @ts-expect-error -- TODO typegen doesn't support crossDatasetReference
+        TypegenSchemaValues<typeof config>["foo"]
+      >();
     });
 
     it("overwrites `_type` with defineArrayMember `name`", () => {
@@ -137,7 +165,7 @@ describe("crossDatasetReference", () => {
               name: "foo",
               type: "crossDatasetReference",
               dataset: "dataset",
-              to: [],
+              to: [{ type: "other", preview: { select: { title: "title" } } }],
             }),
             defineType({
               name: "bar",
@@ -151,6 +179,12 @@ describe("crossDatasetReference", () => {
       expectType<
         InferSchemaValues<typeof config>["bar"][number]["_type"]
       >().toStrictEqual<"bar">();
+      expectType<
+        InferSchemaValues<typeof config>["bar"][number]["_type"]
+      >().toStrictEqual<
+        // @ts-expect-error -- TODO typegen doesn't support crossDatasetReference
+        TypegenSchemaValues<typeof config>["bar"][number]["_type"]
+      >();
     });
   });
 });
