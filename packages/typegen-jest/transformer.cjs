@@ -264,6 +264,20 @@ const typegenVersion = [
   ),
 ].join("\n");
 
+/** Returns the source ts-jest should type check */
+const prepare = (source, sourcePath, { cacheFS }) => {
+  if (!usesTypegen(source)) {
+    return source;
+  }
+
+  const withTypegen = addTypegen(source, sourcePath);
+
+  // The first time ts-jest sees a file, it type checks this rather than the source it's given
+  cacheFS.set(sourcePath, withTypegen);
+
+  return withTypegen;
+};
+
 module.exports = {
   createTransformer: (options) => {
     const tsJest = createTransformer(options);
@@ -276,18 +290,19 @@ module.exports = {
           ? key
           : createHash("sha1").update(key).update(typegenVersion).digest("hex");
       },
-      process: (source, sourcePath, transformOptions) => {
-        if (!usesTypegen(source)) {
-          return tsJest.process(source, sourcePath, transformOptions);
-        }
-
-        const withTypegen = addTypegen(source, sourcePath);
-
-        // The first time ts-jest sees a file, it type checks this rather than the source it's given
-        transformOptions.cacheFS.set(sourcePath, withTypegen);
-
-        return tsJest.process(withTypegen, sourcePath, transformOptions);
-      },
+      process: (source, sourcePath, transformOptions) =>
+        tsJest.process(
+          prepare(source, sourcePath, transformOptions),
+          sourcePath,
+          transformOptions
+        ),
+      // ts-jest only reports type errors in ESM through this, `process` silently ignores them
+      processAsync: async (source, sourcePath, transformOptions) =>
+        tsJest.processAsync(
+          prepare(source, sourcePath, transformOptions),
+          sourcePath,
+          transformOptions
+        ),
     };
   },
 };
