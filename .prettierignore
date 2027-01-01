@@ -7,3 +7,4 @@
 README.md
 tsup.config.bundled_*.mjs
 vendor/bundle
+**/*.generated.ts
