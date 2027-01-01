@@ -45,7 +45,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "npm run build -- --no-clean",
-    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest"
+    "test": "jest"
   },
   "dependencies": {
     "@portabletext-typed/types": "0.0.0-development",
