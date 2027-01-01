@@ -2,8 +2,8 @@ import { flow, identity, pick } from "lodash/fp";
 import type {
   CustomValidator,
   CustomValidatorResult,
-  LocaleSource,
   Schema,
+  ValidationContext,
 } from "sanity";
 import type { IsNumericLiteral, IsStringLiteral } from "type-fest";
 import { z } from "zod";
@@ -645,7 +645,7 @@ const customValidationZod = <T>(
               },
               environment: "studio",
               // TODO ctx.i18n
-              i18n: {} as LocaleSource,
+              i18n: {} as ValidationContext["i18n"],
               // TODO ctx.schema
               schema: {} as Schema,
               // TODO ctx.document
@@ -2297,6 +2297,7 @@ const imageAssetZod = assetZod.extend({
           vibrant: z.optional(imageSwatchZod),
         })
       ),
+      thumbHash: z.optional(z.string()),
     })
     .passthrough(),
 });

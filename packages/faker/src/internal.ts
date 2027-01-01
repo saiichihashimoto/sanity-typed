@@ -2543,6 +2543,9 @@ const imageAssetFaker = (
                   : { vibrant: imageSwatchFaker(faker) }),
               },
             }),
+        ...(faker.datatype.boolean()
+          ? {}
+          : { thumbHash: faker.string.sample(28) }),
       }),
     };
   };

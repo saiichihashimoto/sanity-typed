@@ -55,7 +55,6 @@ import type {
   ReferenceRule,
   ReferenceValue as ReferenceValueNative,
   RuleDef,
-  ScheduledPublishingPluginOptions,
   SchemaPluginOptions as SchemaPluginOptionsNative,
   SlugDefinition as SlugDefinitionNative,
   SlugRule,
@@ -1222,10 +1221,7 @@ type WorkspaceOptions<
   TPluginOptions extends PluginOptions<any, any>,
 > = MergeOld<
   Omit<WorkspaceOptionsNative, "beta">,
-  ConfigBase<TTypeDefinition, TPluginOptions> & {
-    beta?: BetaFeatures;
-    scheduledPublishing?: ScheduledPublishingPluginOptions;
-  }
+  ConfigBase<TTypeDefinition, TPluginOptions> & { beta?: BetaFeatures }
 >;
 
 export type Config<
@@ -1280,10 +1276,13 @@ export const defineConfig = <
     ? Extract<typeof config, any[]>
     : Exclude<typeof config, any[]>;
 
-export type FileAsset = OmitIndexSignature<FileAssetNative>;
+// Like user-defined documents, assets leave out sanity's system-managed `_system`
+type AssetDocument<TAsset> = Omit<OmitIndexSignature<TAsset>, "_system">;
+
+export type FileAsset = AssetDocument<FileAssetNative>;
 
 export type ImageAsset = MergeOld<
-  OmitIndexSignature<ImageAssetNative>,
+  AssetDocument<ImageAssetNative>,
   {
     metadata: MergeOld<
       ImageAssetNative["metadata"],
@@ -1402,7 +1401,7 @@ export const castToTyped = <Untyped>(untyped: Untyped) =>
           infer TStrict extends StrictDefinition
         >
       >
-    ?
+    ? { [type]?: never } & (
         | (Untyped extends ReturnType<
             typeof defineArrayMemberNative<
               TType,
@@ -1475,6 +1474,7 @@ export const castToTyped = <Untyped>(untyped: Untyped) =>
                 any
               >
             : never)
+      )
     : Untyped extends PluginNative<infer TOptions>
       ? ReturnType<typeof definePlugin<any, any, TOptions>>
       : {
